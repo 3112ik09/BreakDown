@@ -1,0 +1,18 @@
+# Render blueprint for BreakDown.
+#
+# In Render: New → Blueprint → pick this repo → it reads this file → add the SARVAM_API_KEY
+# value when prompted (it is never stored in the repo). Render injects PORT; the server
+# (server/prod.ts) listens on it and serves the built client plus the /api voice backend.
+services:
+  - type: web
+    name: breakdown
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    plan: free
+    healthCheckPath: /
+    envVars:
+      - key: SARVAM_API_KEY
+        sync: false
+      # Optional: override the default voice (ishita_hi_edtech).
+      - key: SARVAM_SPEAKER
+        sync: false
