@@ -8,6 +8,7 @@
  */
 import type { Lang } from '../config/app'
 import type { ModelAction } from '../types/actions'
+import { getDeviceId } from './device'
 
 export interface ActReply {
   /** True when the server returned an action it had validated against the open object. */
@@ -88,6 +89,42 @@ export async function fetchVoiceSample(
     return blob.size > 0 ? blob : null
   } catch {
     return null
+  }
+}
+
+export interface ScanQuota {
+  /** False when this device has used all its scans. */
+  ok: boolean
+  used: number
+  remaining: number
+  limit: number
+}
+
+/** When the quota service can't be reached, don't block the demo — allow the scan. */
+const SCAN_OPEN: ScanQuota = { ok: true, used: 0, remaining: -1, limit: -1 }
+
+/** Spend one camera/photo scan for this device. Opening a listed object does not call this. */
+export async function takeScanQuota(): Promise<ScanQuota> {
+  try {
+    const res = await fetch('/api/scan', {
+      method: 'POST',
+      headers: { 'x-device-id': getDeviceId() },
+    })
+    if (!res.ok) return SCAN_OPEN
+    return (await res.json()) as ScanQuota
+  } catch {
+    return SCAN_OPEN
+  }
+}
+
+/** Read how many scans this device has left, without spending one. */
+export async function peekScanQuota(): Promise<ScanQuota> {
+  try {
+    const res = await fetch('/api/scan', { headers: { 'x-device-id': getDeviceId() } })
+    if (!res.ok) return SCAN_OPEN
+    return (await res.json()) as ScanQuota
+  } catch {
+    return SCAN_OPEN
   }
 }
 

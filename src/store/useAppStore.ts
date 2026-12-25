@@ -9,7 +9,7 @@ export type ViewMode = 'assembled' | 'exploded' | 'cutaway'
 
 export interface ScanPreview {
   imageUrl: string
-  status: 'confirm' | 'unsupported'
+  status: 'confirm' | 'unsupported' | 'limit'
   matchedObjectId?: string
   detectedName?: string
   aiSummary?: string

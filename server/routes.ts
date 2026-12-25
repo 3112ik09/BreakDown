@@ -16,6 +16,7 @@ import { buildPrompt, keytermsFor, parseAction } from './intent'
 import { allowed } from './limit'
 import { SARVAM_LANG, SarvamError, listen, speakSample, speakStream, think } from './sarvam'
 import { VOICE_CANDIDATES } from './voices'
+import { deviceOf, peekScan, takeScan } from './scanQuota'
 import type { Lang } from '../src/config/app'
 
 const MAX_UPLOAD = 3_000_000
@@ -196,8 +197,25 @@ export async function handleVoiceSample(request: Request): Promise<Response> {
   }
 }
 
+/**
+ * GET  /api/scan  — how many scans this device has left (shown on the scan screen).
+ * POST /api/scan  — spend one scan. Replies ok:false when the device has used them all.
+ *
+ * This gates the camera/photo scan only; opening a verified object from the list never hits
+ * this route, so the demo is never blocked. The scan itself is still recognised client-side
+ * today — this is the server-side count that Stage 3's vision call will sit behind.
+ */
+export async function handleScan(request: Request): Promise<Response> {
+  const device = deviceOf(request)
+  if (request.method === 'GET') {
+    return Response.json(peekScan(device))
+  }
+  return Response.json(takeScan(device))
+}
+
 export const ROUTES: Record<string, (r: Request) => Promise<Response>> = {
   '/api/act': handleAct,
   '/api/say': handleSay,
+  '/api/scan': handleScan,
   '/api/voice-sample': handleVoiceSample,
 }

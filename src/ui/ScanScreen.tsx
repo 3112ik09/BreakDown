@@ -1,10 +1,11 @@
-import { useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Camera, Upload, Sparkles, ChevronRight, CheckCircle2, HelpCircle, X } from 'lucide-react'
 import { APP_CONFIG } from '../config/app'
 import { OBJECTS } from '../data/objects'
 import { t } from '../data/strings'
 import { useAppStore } from '../store/useAppStore'
 import { playClick } from '../lib/audio'
+import { peekScanQuota, takeScanQuota } from '../lib/api'
 import { LangSwitcher } from './LangSwitcher'
 
 export function ScanScreen() {
@@ -16,10 +17,26 @@ export function ScanScreen() {
   const cameraInputRef = useRef<HTMLInputElement>(null)
   const uploadInputRef = useRef<HTMLInputElement>(null)
 
-  const handleFile = (file?: File) => {
+  // Scans left on this device. -1 means "unknown / unlimited" (quota server not reachable).
+  const [scansLeft, setScansLeft] = useState(-1)
+  useEffect(() => {
+    void peekScanQuota().then((q) => setScansLeft(q.remaining))
+  }, [])
+
+  const handleFile = async (file?: File) => {
     if (!file) return
     playClick()
     const url = URL.createObjectURL(file)
+
+    // Each photo/upload spends one scan for this device. Opening a listed object below does
+    // not, so the demo is never blocked. Fails open if the quota server is unreachable.
+    const quota = await takeScanQuota()
+    setScansLeft(quota.remaining)
+    if (!quota.ok) {
+      setScanPreview({ imageUrl: url, status: 'limit' })
+      return
+    }
+
     // Phase A mock recognizer: filenames containing "pen" confirm Ballpoint Pen;
     // others preview the honest unsupported-object flow (Stage 3 wires Sarvam Vision + real-time 3D)
     const lower = file.name.toLowerCase()
@@ -81,6 +98,12 @@ export function ScanScreen() {
             <h1 className="text-xl font-bold text-white">{t('scanHeroTitle', lang)}</h1>
             <p className="mt-1 text-xs leading-relaxed text-slate-400">{t('scanHeroSub', lang)}</p>
 
+            {scansLeft >= 0 && (
+              <p className="mt-2 text-[11px] font-semibold text-sky-300">
+                {t('scanRemaining', lang).replace('{n}', String(scansLeft))}
+              </p>
+            )}
+
             <div className="mt-4 grid grid-cols-2 gap-2.5">
               <button
                 onClick={() => {
@@ -110,14 +133,14 @@ export function ScanScreen() {
               accept="image/*"
               capture="environment"
               className="hidden"
-              onChange={(e) => handleFile(e.target.files?.[0])}
+              onChange={(e) => void handleFile(e.target.files?.[0])}
             />
             <input
               ref={uploadInputRef}
               type="file"
               accept="image/*"
               className="hidden"
-              onChange={(e) => handleFile(e.target.files?.[0])}
+              onChange={(e) => void handleFile(e.target.files?.[0])}
             />
           </div>
         </section>
@@ -195,7 +218,27 @@ export function ScanScreen() {
             </div>
 
             <div className="p-5">
-              {scanPreview.status === 'confirm' && scanPreview.matchedObjectId ? (
+              {scanPreview.status === 'limit' ? (
+                <>
+                  <div className="flex items-center gap-2 text-amber-300">
+                    <HelpCircle className="h-4 w-4" />
+                    <span className="text-xs font-bold uppercase tracking-wider">
+                      {t('scanLimitTitle', lang)}
+                    </span>
+                  </div>
+                  <p className="mt-2 text-xs leading-relaxed text-slate-300">
+                    {t('scanLimitBody', lang)}
+                  </p>
+                  <div className="mt-4 flex gap-2.5">
+                    <button
+                      onClick={() => setScanPreview(null)}
+                      className="flex-1 rounded-2xl bg-sky-400 py-3 text-sm font-bold text-slate-950"
+                    >
+                      {t('pickAnother', lang)}
+                    </button>
+                  </div>
+                </>
+              ) : scanPreview.status === 'confirm' && scanPreview.matchedObjectId ? (
                 <>
                   <div className="flex items-center gap-2 text-emerald-300">
                     <CheckCircle2 className="h-4 w-4" />
