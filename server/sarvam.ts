@@ -10,17 +10,36 @@
  * top of each function, before the key is even read.
  */
 import { isMock, mockListen, mockSpeakStream, mockThink, mockTranslate } from './mock'
+import type { Lang } from '../src/config/app'
 
 const BASE = 'https://api.sarvam.ai'
 
-/** Our three app languages mapped to the codes Sarvam speaks. */
-export const SARVAM_LANG = {
+/** Every language code Bulbul v4 Flash / Saaras speak. Widen as the app grows. */
+export type SarvamLangCode =
+  | 'en-IN'
+  | 'hi-IN'
+  | 'bn-IN'
+  | 'ta-IN'
+  | 'te-IN'
+  | 'gu-IN'
+  | 'kn-IN'
+  | 'ml-IN'
+  | 'mr-IN'
+  | 'pa-IN'
+  | 'od-IN'
+
+/**
+ * Each app language mapped to the code Sarvam speaks. Typed as Record<Lang, ...>, so adding
+ * a Lang is a compile error until its Sarvam code is filled in here — one of the steps in
+ * the "add a language" checklist in src/config/app.ts.
+ */
+export const SARVAM_LANG: Record<Lang, SarvamLangCode> = {
   en: 'en-IN',
   // Hinglish is Hindi written in Latin letters. Bulbul's hi-IN voice expects Devanagari,
   // so Latin-script Hinglish is spoken with the en-IN voice, matching src/lib/audio.ts.
   hinglish: 'en-IN',
   hi: 'hi-IN',
-} as const
+}
 
 export type Message = { role: 'system' | 'user' | 'assistant'; content: string }
 
@@ -207,7 +226,7 @@ export async function translate(text: string, to: 'hi-IN' | 'en-IN') {
  * The whole-file endpoint has been measured at 16-30s for one sentence; streaming reaches
  * first sound in about a second. For a demo that difference is the whole product.
  */
-export async function speakStream(text: string, language: 'en-IN' | 'hi-IN') {
+export async function speakStream(text: string, language: SarvamLangCode) {
   if (isMock()) return mockSpeakStream()
 
   const res = await call(
@@ -238,7 +257,7 @@ export const APP_SPEAKER = process.env.SARVAM_SPEAKER || 'ishita_hi_edtech'
  */
 export async function speakSample(
   text: string,
-  language: 'en-IN' | 'hi-IN',
+  language: SarvamLangCode,
   speaker: string,
   pace = 1.0,
 ) {

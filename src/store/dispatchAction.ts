@@ -1,5 +1,6 @@
 import { objectById } from '../data/objects'
 import { speak } from '../lib/audio'
+import { t } from '../data/strings'
 import type { ActionResult, ModelAction } from '../types/actions'
 import { useAppStore } from './useAppStore'
 
@@ -33,54 +34,27 @@ export function dispatchAction(
   switch (action.type) {
     case 'explode':
       s.setViewMode('exploded')
-      return reply(
-        lang === 'hi'
-          ? 'सभी हिस्से खोल दिए गए हैं। किसी भी हिस्से पर टैप करो।'
-          : lang === 'hinglish'
-            ? 'Saare parts khol diye hain. Kisi bhi part par tap karo.'
-            : 'Exploded view opened. Tap any part to inspect it.',
-      )
+      return reply(t('fbExploded', lang))
 
     case 'assemble':
       s.setViewMode('assembled')
-      return reply(
-        lang === 'hi'
-          ? 'सभी हिस्से वापस जोड़ दिए गए हैं।'
-          : lang === 'hinglish'
-            ? 'Saare parts wapas jod diye hain.'
-            : 'Reassembled into the whole object.',
-      )
+      return reply(t('fbAssembled', lang))
 
     case 'cut_in_half':
       s.setViewMode('cutaway')
-      return reply(
-        lang === 'hi'
-          ? 'बीच से आधा काट दिया — अब अंदर का मैकेनिज़्म साफ़ दिख रहा है।'
-          : lang === 'hinglish'
-            ? 'Beech se aadha kaat diya — ab andar ka mechanism saaf dikh raha hai.'
-            : 'Cut in half so you can see the inside mechanism clearly.',
-      )
+      return reply(t('fbCut', lang))
 
     case 'close_cut':
       s.setViewMode('assembled')
-      return reply(
-        lang === 'hi'
-          ? 'कट बंद कर दिया गया है।'
-          : lang === 'hinglish'
-            ? 'Cutaway band kar diya hai.'
-            : 'Closed the cutaway view.',
-      )
+      return reply(t('fbClosedCut', lang))
 
     case 'play_working':
       s.setWorking(true)
-      return reply(
-        obj.cycle[0]?.text[lang] ??
-          (lang === 'hi' ? 'धीमी गति में काम करते देखो।' : 'Playing slow-motion working mode.'),
-      )
+      return reply(obj.cycle[0]?.text[lang] ?? t('fbWorking', lang))
 
     case 'pause':
       s.setWorking(false)
-      return reply(lang === 'hi' ? 'रोक दिया।' : lang === 'hinglish' ? 'Rok diya.' : 'Paused.')
+      return reply(t('fbPaused', lang))
 
     case 'show_part': {
       const part = obj.parts.find((p) => p.id === action.id)
@@ -100,9 +74,7 @@ export function dispatchAction(
       return reply(
         part.onRemove
           ? part.onRemove.question[lang]
-          : lang === 'hi'
-            ? `${part.name.hi} हटा दिया गया।`
-            : `Removed ${part.name[lang]}.`,
+          : t('fbRemoved', lang).replace('{part}', part.name[lang]),
       )
     }
 
@@ -110,13 +82,7 @@ export function dispatchAction(
       const part = obj.parts.find((p) => p.id === action.id)
       if (!part) return { ok: false, message: `Unknown part: ${action.id}` }
       s.restorePart(part.id)
-      return reply(
-        lang === 'hi'
-          ? `${part.name.hi} वापस लगा दिया गया।`
-          : lang === 'hinglish'
-            ? `${part.name.hinglish} wapas laga diya.`
-            : `Restored ${part.name.en}.`,
-      )
+      return reply(t('fbRestored', lang).replace('{part}', part.name[lang]))
     }
 
     case 'change_language':

@@ -231,6 +231,50 @@ export const STRINGS = {
     hi: 'यहाँ सभी हिस्से हैं और हर एक क्या करता है।',
     hinglish: 'Yahan saare parts hain aur har ek kya karta hai.',
   },
+
+  // Spoken/caption feedback for each action. Kept here (not inline in dispatchAction) so
+  // the Localized type forces every language — adding a Lang is a compile error until these
+  // are translated. "{part}" is replaced with the part's name in the active language.
+  fbExploded: {
+    en: 'Exploded view opened. Tap any part to inspect it.',
+    hi: 'सभी हिस्से खोल दिए गए हैं। किसी भी हिस्से पर टैप करो।',
+    hinglish: 'Saare parts khol diye hain. Kisi bhi part par tap karo.',
+  },
+  fbAssembled: {
+    en: 'Reassembled into the whole object.',
+    hi: 'सभी हिस्से वापस जोड़ दिए गए हैं।',
+    hinglish: 'Saare parts wapas jod diye hain.',
+  },
+  fbCut: {
+    en: 'Cut in half so you can see the inside mechanism clearly.',
+    hi: 'बीच से आधा काट दिया — अब अंदर का मैकेनिज़्म साफ़ दिख रहा है।',
+    hinglish: 'Beech se aadha kaat diya — ab andar ka mechanism saaf dikh raha hai.',
+  },
+  fbClosedCut: {
+    en: 'Closed the cutaway view.',
+    hi: 'कट बंद कर दिया गया है।',
+    hinglish: 'Cutaway band kar diya hai.',
+  },
+  fbWorking: {
+    en: 'Playing slow-motion working mode.',
+    hi: 'धीमी गति में काम करते देखो।',
+    hinglish: 'Slow-motion mein kaam karte dekho.',
+  },
+  fbPaused: {
+    en: 'Paused.',
+    hi: 'रोक दिया।',
+    hinglish: 'Rok diya.',
+  },
+  fbRemoved: {
+    en: 'Removed {part}.',
+    hi: '{part} हटा दिया गया।',
+    hinglish: '{part} hata diya.',
+  },
+  fbRestored: {
+    en: 'Restored {part}.',
+    hi: '{part} वापस लगा दिया गया।',
+    hinglish: '{part} wapas laga diya.',
+  },
 } as const
 
 export type StringKey = keyof typeof STRINGS
