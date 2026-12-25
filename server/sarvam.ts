@@ -4,7 +4,12 @@
  * It runs on the server. The key is read from SARVAM_API_KEY, which has no VITE_ prefix,
  * so Vite can never inline it into the browser bundle. scripts/check-key.mjs fails the
  * build if that ever stops being true.
+ *
+ * With AI_PROVIDER=mock every call here short-circuits to server/mock.ts instead of the
+ * network, so the flow and the tests run with no key and no credit. The branch is at the
+ * top of each function, before the key is even read.
  */
+import { isMock, mockListen, mockSpeakStream, mockThink, mockTranslate } from './mock'
 
 const BASE = 'https://api.sarvam.ai'
 
@@ -119,6 +124,8 @@ export function audioTypeFor(declared: string, filename = ''): { type: string; e
  * semicolon for that reason.
  */
 export async function listen(audio: Blob, keyterms: string[] = []) {
+  if (isMock()) return mockListen()
+
   const { type, ext } = audioTypeFor(audio.type, (audio as File).name ?? '')
 
   const form = new FormData()
@@ -140,6 +147,8 @@ export async function listen(audio: Blob, keyterms: string[] = []) {
  * empty content and finish_reason "length".
  */
 export async function think(messages: Message[], maxTokens = 256) {
+  if (isMock()) return mockThink(messages)
+
   const r = await (
     await call(
       '/v2/chat/completions',
@@ -174,6 +183,8 @@ export async function think(messages: Message[], maxTokens = 256) {
  * "spring" or "capacitor" cannot be looked up in any textbook or video.
  */
 export async function translate(text: string, to: 'hi-IN' | 'en-IN') {
+  if (isMock()) return mockTranslate(text)
+
   const r = await (
     await call(
       '/translate',
@@ -197,6 +208,8 @@ export async function translate(text: string, to: 'hi-IN' | 'en-IN') {
  * first sound in about a second. For a demo that difference is the whole product.
  */
 export async function speakStream(text: string, language: 'en-IN' | 'hi-IN') {
+  if (isMock()) return mockSpeakStream()
+
   const res = await call(
     '/text-to-speech/stream',
     asJson({
