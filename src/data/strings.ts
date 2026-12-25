@@ -166,6 +166,21 @@ export const STRINGS = {
     hi: 'AI द्वारा लिखी सामान्य जानकारी',
     hinglish: 'AI dwara likhi general info',
   },
+  scanLimitTitle: {
+    en: 'Scan limit reached',
+    hi: 'स्कैन की सीमा पूरी हो गई',
+    hinglish: 'Scan limit poori ho gayi',
+  },
+  scanLimitBody: {
+    en: 'You have used all your scans on this device. You can still open any object from the list below.',
+    hi: 'इस डिवाइस पर तुम्हारे सभी स्कैन खत्म हो गए हैं। नीचे दी सूची से कोई भी वस्तु अब भी खोल सकते हो।',
+    hinglish: 'Is device par tumhare saare scans khatam ho gaye. Neeche list se koi bhi object ab bhi open kar sakte ho.',
+  },
+  scanRemaining: {
+    en: '{n} scans left',
+    hi: '{n} स्कैन बाकी',
+    hinglish: '{n} scans baaki',
+  },
   thinking: {
     en: 'Thinking…',
     hi: 'सोच रहा हूँ…',
