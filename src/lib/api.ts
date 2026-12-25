@@ -68,6 +68,30 @@ export function askWithAudio(objectId: string, audio: Blob) {
 }
 
 /**
+ * Dev-only: fetch one audition clip for the voice picker. The server caches each unique
+ * (speaker, line, pace) to disk, so repeated plays cost nothing. Returns null on failure.
+ */
+export async function fetchVoiceSample(
+  speaker: string,
+  text: string,
+  lang: Lang,
+  pace: number,
+): Promise<Blob | null> {
+  try {
+    const res = await fetch('/api/voice-sample', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ speaker, text, lang, pace }),
+    })
+    if (!res.ok) return null
+    const blob = await res.blob()
+    return blob.size > 0 ? blob : null
+  } catch {
+    return null
+  }
+}
+
+/**
  * Fetch one caption as speech from Bulbul.
  *
  * Returns null rather than throwing when voice is unavailable: a missing voice must never

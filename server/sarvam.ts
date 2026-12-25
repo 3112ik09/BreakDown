@@ -216,6 +216,39 @@ export async function speakStream(text: string, language: 'en-IN' | 'hi-IN') {
       text: text.slice(0, 2500),
       language_code: language,
       model: 'bulbul:v4-flash',
+      speaker: APP_SPEAKER,
+      output_audio_bitrate: '64k',
+    }),
+  )
+  return res.body
+}
+
+/**
+ * The one Bulbul v4 Flash persona the whole app speaks with. Set after auditioning the
+ * candidates on the dev-only voice picker (/?voices). The default is an *ads* persona and
+ * is wrong for a teaching app, so it is set here explicitly - never left to the default.
+ */
+export const APP_SPEAKER = process.env.SARVAM_SPEAKER || 'aparna_en_edtech'
+
+/**
+ * A dev-only audition of one persona reading one line. Always hits real Bulbul (even in
+ * mock mode): the whole point is to hear the real voices. pace is Bulbul's own 0.5-2.0, so
+ * the slower/faster previews keep the voice's identity instead of resampling it.
+ */
+export async function speakSample(
+  text: string,
+  language: 'en-IN' | 'hi-IN',
+  speaker: string,
+  pace = 1.0,
+) {
+  const res = await call(
+    '/text-to-speech/stream',
+    asJson({
+      text: text.slice(0, 500),
+      language_code: language,
+      model: 'bulbul:v4-flash',
+      speaker,
+      pace,
       output_audio_bitrate: '64k',
     }),
   )

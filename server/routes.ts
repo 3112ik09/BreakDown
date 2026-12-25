@@ -5,12 +5,17 @@
  * Framework-agnostic: each takes a Request and returns a Response, so the same functions
  * serve the Vite dev server today and a serverless function on deploy.
  */
+import { createHash } from 'node:crypto'
+import { mkdirSync, readFileSync, writeFileSync, existsSync } from 'node:fs'
+import { fileURLToPath } from 'node:url'
+import { dirname, join } from 'node:path'
 import { objectById } from '../src/data/objects'
 import { OBJECTS } from '../src/data/objects'
 import { matchLocalIntent } from '../src/lib/localVoice'
 import { buildPrompt, keytermsFor, parseAction } from './intent'
 import { allowed } from './limit'
-import { SARVAM_LANG, SarvamError, listen, speakStream, think } from './sarvam'
+import { SARVAM_LANG, SarvamError, listen, speakSample, speakStream, think } from './sarvam'
+import { VOICE_CANDIDATES } from './voices'
 import type { Lang } from '../src/config/app'
 
 const MAX_UPLOAD = 3_000_000
@@ -136,7 +141,63 @@ export async function handleSay(request: Request): Promise<Response> {
   }
 }
 
+/**
+ * POST /api/voice-sample  (development only)
+ *
+ * Powers the voice picker (/?voices): one candidate persona reads one line at one pace.
+ * Every unique (speaker, lang, pace, text) is cached to disk on first generation, so the
+ * audition costs a handful of real Bulbul calls once and nothing on replay. Refused in
+ * production and limited to the vetted candidate personas, so it can never become an open
+ * text-to-speech service.
+ */
+const CACHE_DIR = join(dirname(fileURLToPath(import.meta.url)), '.cache', 'voices')
+
+export async function handleVoiceSample(request: Request): Promise<Response> {
+  if (process.env.NODE_ENV === 'production') return problem('Not available.', 404)
+
+  let body: { speaker?: unknown; text?: unknown; lang?: unknown; pace?: unknown }
+  try {
+    body = await request.json()
+  } catch {
+    return problem('That request did not arrive whole.', 400)
+  }
+
+  const speaker = String(body.speaker ?? '')
+  if (!VOICE_CANDIDATES.some((v) => v.id === speaker)) {
+    return problem('That is not one of the audition voices.', 400)
+  }
+  const text = String(body.text ?? '').trim().slice(0, 500)
+  const lang = body.lang
+  if (!text) return problem('There is nothing to say.', 400)
+  if (!isLang(lang)) return problem('That is not a language this app speaks.', 400)
+  const pace = Math.min(2, Math.max(0.5, Number(body.pace) || 1))
+
+  const key = createHash('sha1').update(`${speaker}|${lang}|${pace}|${text}`).digest('hex')
+  const file = join(CACHE_DIR, `${key}.mp3`)
+
+  try {
+    if (existsSync(file)) {
+      return new Response(readFileSync(file), {
+        headers: { 'Content-Type': 'audio/mpeg', 'X-Cache': 'hit' },
+      })
+    }
+
+    const stream = await speakSample(text, SARVAM_LANG[lang], speaker, pace)
+    if (!stream) return problem('The voice did not arrive.', 502)
+    const bytes = new Uint8Array(await new Response(stream).arrayBuffer())
+
+    mkdirSync(CACHE_DIR, { recursive: true })
+    writeFileSync(file, bytes)
+    return new Response(bytes, {
+      headers: { 'Content-Type': 'audio/mpeg', 'X-Cache': 'miss' },
+    })
+  } catch (e) {
+    return explain(e)
+  }
+}
+
 export const ROUTES: Record<string, (r: Request) => Promise<Response>> = {
   '/api/act': handleAct,
   '/api/say': handleSay,
+  '/api/voice-sample': handleVoiceSample,
 }

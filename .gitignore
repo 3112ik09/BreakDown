@@ -27,3 +27,6 @@ dist-ssr/
 *.log
 .vscode/*
 !.vscode/extensions.json
+
+# Dev voice-picker audio cache (generated, do not commit)
+server/.cache/

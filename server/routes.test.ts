@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
-import { handleAct, handleSay } from './routes'
+import { handleAct, handleSay, handleVoiceSample } from './routes'
 import { LIMITS, _reset, allowed, visitorOf } from './limit'
 
 /**
@@ -126,6 +126,40 @@ describe('/api/say refuses bad input before spending credit', () => {
         expect((await res.json()).problem).toMatch(/not switched on|refused|credit/)
       }
     }
+  })
+})
+
+describe('/api/voice-sample is a guarded dev-only audition', () => {
+  const sample = (body: unknown) =>
+    handleVoiceSample(
+      new Request('http://localhost/api/voice-sample', {
+        method: 'POST',
+        body: JSON.stringify(body),
+      }),
+    )
+
+  it('refuses in production', async () => {
+    const saved = process.env.NODE_ENV
+    process.env.NODE_ENV = 'production'
+    try {
+      expect((await sample({ speaker: 'aparna_en_edtech', text: 'hi', lang: 'en' })).status).toBe(404)
+    } finally {
+      process.env.NODE_ENV = saved
+    }
+  })
+
+  it('rejects a speaker that is not one of the vetted candidates', async () => {
+    // The default ads persona must not be reachable through this endpoint.
+    const res = await sample({ speaker: 'shubh_enhi_ads', text: 'hi', lang: 'en' })
+    expect(res.status).toBe(400)
+  })
+
+  it('rejects a language this app does not speak', async () => {
+    expect((await sample({ speaker: 'aparna_en_edtech', text: 'hi', lang: 'fr' })).status).toBe(400)
+  })
+
+  it('needs something to say', async () => {
+    expect((await sample({ speaker: 'aparna_en_edtech', text: '  ', lang: 'en' })).status).toBe(400)
   })
 })
 
