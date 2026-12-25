@@ -49,10 +49,34 @@ function literalsFromEnv() {
   return out
 }
 
-/** Every file git could commit: tracked, plus untracked that is not ignored. */
+/** Directories a tree walk must never descend into. */
+const SKIP_DIRS = new Set(['.git', 'node_modules', 'dist', '.shots'])
+
+/** Walk the working tree. Used when git is unavailable (e.g. a Docker build with no .git). */
+function walkFiles(dir = '.', acc = []) {
+  for (const entry of readdirSync(dir, { withFileTypes: true })) {
+    if (entry.isDirectory()) {
+      if (SKIP_DIRS.has(entry.name)) continue
+      walkFiles(join(dir, entry.name), acc)
+    } else {
+      acc.push(join(dir, entry.name).replace(/^\.\//, ''))
+    }
+  }
+  return acc
+}
+
+/**
+ * Every file git could commit: tracked, plus untracked that is not ignored.
+ * Falls back to a tree walk where git is unavailable, so the guard still runs in a
+ * container build (.git is excluded from the image) instead of crashing the build.
+ */
 function candidateFiles() {
-  const out = execFileSync('git', ['ls-files', '-co', '--exclude-standard'], { encoding: 'utf8' })
-  return out.split('\n').filter(Boolean)
+  try {
+    const out = execFileSync('git', ['ls-files', '-co', '--exclude-standard'], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] })
+    return out.split('\n').filter(Boolean)
+  } catch {
+    return walkFiles()
+  }
 }
 
 /** Built output. It is gitignored, but a key here means the key reached the browser. */
