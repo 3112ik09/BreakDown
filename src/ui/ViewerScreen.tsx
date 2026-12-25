@@ -110,7 +110,7 @@ export default function ViewerScreen() {
               : 'pointer-events-auto max-h-40 translate-y-0 opacity-100 safe-bottom'
           }`}
         >
-          <div className="mx-auto flex w-full max-w-md flex-col gap-2">
+          <div className="relative mx-auto flex w-full max-w-md flex-col gap-2">
             <div className="flex items-center gap-2">
               <div className="glass flex flex-1 gap-1 rounded-2xl p-1">
                 <ModeBtn

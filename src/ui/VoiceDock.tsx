@@ -210,22 +210,26 @@ export function VoiceDock() {
     void beginRecording()
   }
 
-  if (!open) {
-    return (
+  const left = Math.max(0, Math.ceil(MAX_RECORDING_MS / 1000) - seconds)
+
+  // The collapsed mic stays inline next to the mode switch. The expanded bar is positioned
+  // over the controls as its own full-width row (its container is `relative`), so it can
+  // never be squeezed into the mic's flex cell and clipped off the right edge (BUG-02).
+  return (
+    <>
       <button
         onClick={toggleMic}
         aria-label="Talk to object"
-        className="glass pointer-events-auto flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-sky/20 text-sky ring-1 ring-sky/40 transition active:scale-95"
+        aria-expanded={open}
+        className={`glass pointer-events-auto flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl ring-1 transition active:scale-95 ${
+          open ? 'bg-sky/40 text-white ring-sky/60' : 'bg-sky/20 text-sky ring-sky/40'
+        }`}
       >
         <Mic className="h-4 w-4" />
       </button>
-    )
-  }
 
-  const left = Math.max(0, Math.ceil(MAX_RECORDING_MS / 1000) - seconds)
-
-  return (
-    <div className="glass-strong anim-fade pointer-events-auto mx-auto w-full max-w-md rounded-2xl p-2">
+      {open && (
+        <div className="glass-strong anim-fade pointer-events-auto absolute inset-x-0 bottom-full z-30 mb-2 rounded-2xl p-2">
       {/* role=status so a screen reader announces the answer without stealing focus. */}
       {caption && (
         <div
@@ -322,7 +326,9 @@ export function VoiceDock() {
             <X className="h-3.5 w-3.5" />
           </button>
         )}
-      </form>
-    </div>
+          </form>
+        </div>
+      )}
+    </>
   )
 }
