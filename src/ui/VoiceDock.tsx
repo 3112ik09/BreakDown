@@ -240,26 +240,26 @@ export function VoiceDock() {
         onClick={toggleMic}
         aria-label="Talk to object"
         aria-expanded={open}
-        className={`glass pointer-events-auto flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl ring-1 transition active:scale-95 ${
-          open ? 'bg-sky/40 text-white ring-sky/60' : 'bg-sky/20 text-sky ring-sky/40'
+        className={`panel pointer-events-auto flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl transition active:scale-95 ${
+          open ? 'bg-ink text-paper' : 'text-ink'
         }`}
       >
         <Mic className="h-4 w-4" />
       </button>
 
       {open && (
-        <div className="glass-strong anim-fade pointer-events-auto absolute inset-x-0 bottom-full z-30 mb-2 rounded-2xl p-2">
+        <div className="panel anim-fade pointer-events-auto absolute inset-x-0 bottom-full z-30 mb-2 rounded-2xl p-2 text-ink">
       {/* role=status so a screen reader announces the answer without stealing focus. */}
       {caption && (
         <div
           role="status"
-          className="mb-1.5 flex items-start gap-2 px-1.5 text-[11px] leading-snug text-white/80"
+          className="mb-1.5 flex items-start gap-2 px-1.5 text-[11px] font-medium leading-snug text-ink"
         >
           <span className="flex-1">{caption}</span>
           {voiceReplay && (
             <button
               onClick={replayVoice}
-              className="shrink-0 text-sky hover:text-white"
+              className="shrink-0 text-ink hover:opacity-70"
               aria-label="Play answer"
             >
               <Volume2 className="h-3.5 w-3.5" />
@@ -270,7 +270,7 @@ export function VoiceDock() {
               setCaption(null)
               setOpen(false)
             }}
-            className="shrink-0 text-white/40 hover:text-white"
+            className="shrink-0 text-ink/50 hover:text-ink"
             aria-label="Close voice bar"
           >
             <X className="h-3.5 w-3.5" />
@@ -280,14 +280,14 @@ export function VoiceDock() {
 
       {listening && (
         <div className="mb-1.5 flex items-center gap-2 px-1.5">
-          <span className="h-1 flex-1 overflow-hidden rounded-full bg-white/15">
+          <span className="h-1 flex-1 overflow-hidden rounded-full bg-ink/15">
             <span
               ref={meterRef}
-              className="block h-full origin-left bg-rose-400"
+              className="block h-full origin-left bg-rose-500"
               style={{ transform: 'scaleX(0)' }}
             />
           </span>
-          <span className="w-6 text-right font-mono text-[10px] tabular-nums text-white/50">
+          <span className="w-6 text-right font-mono text-[10px] tabular-nums text-ink/60">
             {left}s
           </span>
         </div>
@@ -310,8 +310,8 @@ export function VoiceDock() {
             listening
               ? 'animate-pulse bg-rose-500 text-white'
               : busy
-                ? 'bg-white/30 text-navy'
-                : 'bg-white/90 text-navy'
+                ? 'bg-ink/30 text-paper'
+                : 'bg-ink text-paper'
           }`}
         >
           {busy ? (
@@ -333,13 +333,13 @@ export function VoiceDock() {
                 ? t('thinking', lang)
                 : t('voicePlaceholder', lang)
           }
-          className="min-w-0 flex-1 bg-transparent px-1.5 text-xs text-white placeholder:text-white/40 focus:outline-none"
+          className="min-w-0 flex-1 bg-transparent px-1.5 text-xs text-ink placeholder:text-ink/40 focus:outline-none"
         />
 
         <button
           type="submit"
           aria-label="Send"
-          className="grid h-8 w-8 shrink-0 place-items-center rounded-xl bg-white/10 text-white/80"
+          className="grid h-8 w-8 shrink-0 place-items-center rounded-xl bg-ink/10 text-ink"
         >
           <Send className="h-3.5 w-3.5" />
         </button>
@@ -349,7 +349,7 @@ export function VoiceDock() {
             type="button"
             onClick={() => setOpen(false)}
             aria-label="Close"
-            className="grid h-8 w-8 shrink-0 place-items-center rounded-xl text-white/45 hover:text-white"
+            className="grid h-8 w-8 shrink-0 place-items-center rounded-xl text-ink/45 hover:text-ink"
           >
             <X className="h-3.5 w-3.5" />
           </button>

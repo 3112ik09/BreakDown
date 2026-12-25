@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { useFrame, type ThreeEvent } from '@react-three/fiber'
-import { AdditiveBlending, Group, Vector3 } from 'three'
+import { Group, Vector3 } from 'three'
 import type { PartDef } from '../types/object'
 import { useAppStore } from '../store/useAppStore'
 import { Spring3 } from '../lib/spring'
@@ -130,18 +130,6 @@ export function PartMesh({ part, index }: Props) {
         live={torchLit || fanSpinning}
         compression={springCompression}
       />
-      {isSelected && (
-        <mesh raycast={() => null} scale={[1.15, 1.04, 1.15]}>
-          <sphereGeometry args={[0.32, 18, 14]} />
-          <meshBasicMaterial
-            color="#00e5ff"
-            transparent
-            opacity={0.14}
-            depthWrite={false}
-            blending={AdditiveBlending}
-          />
-        </mesh>
-      )}
     </group>
   )
 }

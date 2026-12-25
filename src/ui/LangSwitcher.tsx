@@ -7,7 +7,7 @@ export function LangSwitcher() {
   const setLang = useAppStore((s) => s.setLang)
 
   return (
-    <div className="glass flex items-center overflow-hidden rounded-full p-0.5 text-[11px] font-semibold">
+    <div className="panel flex items-center overflow-hidden rounded-full p-0.5 text-[11px] font-bold">
       {APP_CONFIG.supportedLanguages.map((item) => {
         const active = lang === item.code
         return (
@@ -18,7 +18,7 @@ export function LangSwitcher() {
               setLang(item.code as Lang)
             }}
             className={`rounded-full px-2.5 py-1 transition ${
-              active ? 'bg-sky-400 text-slate-950 shadow-sm' : 'text-slate-300 hover:text-white'
+              active ? 'bg-ink text-paper' : 'text-ink/60 hover:text-ink'
             }`}
           >
             {item.label}

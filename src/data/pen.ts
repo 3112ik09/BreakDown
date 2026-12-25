@@ -28,10 +28,10 @@ export const BALLPOINT_PEN: ObjectDef = {
   },
   layout: {
     offset: [0, 0.15, 0],
-    assembled: { dist: 7.4, y: 0.0, theta: 0.35, phi: 1.42 },
-    exploded: { dist: 8.8, y: 0.0, theta: 0.45, phi: 1.36 },
-    cutaway: { dist: 6.8, y: 0.0, theta: 0.08, phi: 1.48 },
-    working: { dist: 7.6, y: -0.35, theta: 0.18, phi: 1.44 },
+    assembled: { dist: 6.5, y: 0.0, theta: 0.35, phi: 1.42 },
+    exploded: { dist: 6.7, y: 0.28, theta: 0.45, phi: 1.36 },
+    cutaway: { dist: 6.0, y: 0.0, theta: 0.08, phi: 1.48 },
+    working: { dist: 6.3, y: -0.35, theta: 0.18, phi: 1.44 },
   },
   cycle: [
     {
@@ -100,9 +100,9 @@ export const BALLPOINT_PEN: ObjectDef = {
         hinglish: 'Outer Barrel',
       },
       material: 'plastic',
-      color: '#1e3a5f',
+      color: '#1e4fd8',
       position: [0, 0.2, 0],
-      explodeOffset: [-1.15, 0.25, 0],
+      explodeOffset: [-1.0, 0.75, 0],
       cuttable: true,
       job: {
         en: 'Holds every internal part aligned and has hidden vertical grooves that guide the click cam.',
@@ -124,9 +124,9 @@ export const BALLPOINT_PEN: ObjectDef = {
         hinglish: 'Rubber Grip',
       },
       material: 'rubber',
-      color: '#334155',
+      color: '#1a1a20',
       position: [0, -0.78, 0],
-      explodeOffset: [-0.95, -0.45, 0.25],
+      explodeOffset: [-1.0, 0.43, 0.1],
       cuttable: true,
       job: {
         en: 'Cushions your fingers and keeps the pen from slipping while you write.',
@@ -150,7 +150,7 @@ export const BALLPOINT_PEN: ObjectDef = {
       material: 'steel',
       color: '#cbd5e1',
       position: [0, -1.48, 0],
-      explodeOffset: [0, -0.95, 0],
+      explodeOffset: [-1.0, -0.12, 0],
       cuttable: true,
       job: {
         en: 'Screws onto the front of the barrel and acts as the hard stop that the spring pushes against.',
@@ -172,9 +172,9 @@ export const BALLPOINT_PEN: ObjectDef = {
         hinglish: 'Clicker Button',
       },
       material: 'plastic',
-      color: '#38bdf8',
+      color: '#3b6ff0',
       position: [0, 1.72, 0],
-      explodeOffset: [0, 0.95, 0],
+      explodeOffset: [-1.0, 0.33, 0],
       cuttable: false,
       job: {
         en: 'Transfers your thumb push down to the rotating cam inside the barrel.',
@@ -198,7 +198,7 @@ export const BALLPOINT_PEN: ObjectDef = {
       material: 'plastic',
       color: '#f59e0b',
       position: [0, 1.24, 0],
-      explodeOffset: [0.85, 0.72, 0.15],
+      explodeOffset: [1.0, -0.24, 0.1],
       cuttable: false,
       job: {
         en: 'Rotates one tooth per click to alternate between locked-out (writing) and retracted (safe).',
@@ -253,7 +253,7 @@ export const BALLPOINT_PEN: ObjectDef = {
       material: 'brass',
       color: '#2563eb',
       position: [0, -0.22, 0],
-      explodeOffset: [0.95, -0.05, 0],
+      explodeOffset: [1.0, -0.08, 0],
       cuttable: false,
       job: {
         en: 'Stores thick oil-based ink and rolls a tiny brass/tungsten ball across paper to lay down a clean line.',
@@ -277,7 +277,7 @@ export const BALLPOINT_PEN: ObjectDef = {
       material: 'steel',
       color: '#e2e8f0',
       position: [0, -1.2, 0],
-      explodeOffset: [0.95, -0.82, 0.2],
+      explodeOffset: [1.0, -0.6, 0.1],
       cuttable: false,
       job: {
         en: 'Pushes the refill back up into the barrel when you unlock the clicker.',
@@ -332,7 +332,7 @@ export const BALLPOINT_PEN: ObjectDef = {
       material: 'steel',
       color: '#94a3b8',
       position: [0.27, 0.92, 0],
-      explodeOffset: [1.05, 0.55, -0.2],
+      explodeOffset: [-1.85, 0.5, -0.1],
       cuttable: false,
       job: {
         en: 'Clips the pen onto a shirt pocket or notebook and stops it from rolling off a desk.',

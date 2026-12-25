@@ -105,55 +105,42 @@ export function SceneCanvas() {
       onPointerMissed={() => selectPart(null)}
       style={{ touchAction: 'none' }}
     >
-      <color attach="background" args={['#0b1026']} />
-      <fog attach="fog" args={['#0b1026', 11, 24]} />
+      {/* Flat marigold studio — the object is the hero, the background is calm (Step 4). */}
+      <color attach="background" args={['#ffb800']} />
 
-      <hemisphereLight args={['#a5c8ff', '#131d3b', 0.65]} />
+      {/* Bright, simple local lighting: one soft sky light and one main key light with a soft shadow. */}
+      <hemisphereLight args={['#fff6e0', '#b37f00', 0.9]} />
       <directionalLight
-        position={[3.5, 5.5, 3.5]}
-        intensity={2.0}
+        position={[4, 6.5, 4]}
+        intensity={2.2}
         castShadow
-        shadow-mapSize={[1024, 1024]}
+        shadow-mapSize={[2048, 2048]}
+        shadow-bias={-0.0004}
       />
-      <directionalLight position={[-4, 2, -2.5]} intensity={0.7} color="#38bdf8" />
-      <directionalLight position={[0, -3, 2.5]} intensity={0.4} color="#f59e0b" />
 
-      {/* 100% local procedural studio reflections — zero external CDN HDRI downloads */}
-      <Environment resolution={256}>
+      {/* Minimal neutral reflections so steel still reads as metal — all local, no CDN. */}
+      <Environment resolution={128}>
         <Lightformer
           form="rect"
-          intensity={2.2}
+          intensity={1.4}
           position={[0, 5, 2]}
           scale={[6, 2, 1]}
           rotation={[Math.PI / 2, 0, 0]}
-          color="#e0f2fe"
+          color="#fffaf0"
         />
-        <Lightformer
-          form="circle"
-          intensity={1.5}
-          position={[-5, 2, 2]}
-          scale={3}
-          color="#38bdf8"
-        />
-        <Lightformer
-          form="rect"
-          intensity={1.2}
-          position={[5, -1, -2]}
-          scale={[4, 4, 1]}
-          color="#fbbf24"
-        />
+        <Lightformer form="rect" intensity={0.6} position={[-4, 1, 3]} scale={[3, 3, 1]} color="#ffffff" />
       </Environment>
 
       <ObjectAssembly object={object} />
 
       <ContactShadows
         position={[0, -2.15, 0]}
-        opacity={0.48}
+        opacity={0.28}
         scale={7}
-        blur={2.4}
+        blur={2.8}
         far={4}
         resolution={512}
-        color="#020617"
+        color="#5a3d00"
       />
 
       <CameraRig />
