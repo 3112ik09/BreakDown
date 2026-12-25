@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { X, AlertTriangle } from 'lucide-react'
 import { useActiveObject, useAppStore } from '../store/useAppStore'
 import { t } from '../data/strings'
-import { playClick, speakLocal } from '../lib/audio'
+import { playClick, speak } from '../lib/audio'
 
 export function RemoveQuiz() {
   const object = useActiveObject()
@@ -25,15 +25,15 @@ export function RemoveQuiz() {
     setWorking(true)
     const msg = outcome.result[lang]
     setCaption(msg)
-    speakLocal(msg, lang)
+    speak(msg, lang)
     setChosen(null)
   }
 
   return (
-    <div className="fixed inset-0 z-50 flex items-end justify-center bg-slate-950/70 p-4 backdrop-blur-sm md:items-center">
-      <div className="glass-strong anim-fade w-full max-w-md rounded-3xl p-5">
+    <div className="fixed inset-0 z-50 flex items-end justify-center bg-ink/40 p-4 md:items-center">
+      <div className="panel anim-fade w-full max-w-md rounded-3xl p-5 text-ink">
         <div className="flex items-start justify-between gap-2">
-          <div className="flex items-center gap-2 text-amber-300">
+          <div className="flex items-center gap-2 text-ink">
             <AlertTriangle className="h-4 w-4" />
             <span className="text-xs font-bold uppercase tracking-wider">
               {t('whatWillHappen', lang)}
@@ -44,7 +44,7 @@ export function RemoveQuiz() {
               setChosen(null)
               cancelRemovePart()
             }}
-            className="grid h-7 w-7 place-items-center rounded-full bg-slate-800 text-slate-300"
+            className="grid h-7 w-7 place-items-center rounded-full bg-ink/10 text-ink"
           >
             <X className="h-3.5 w-3.5" />
           </button>
@@ -57,11 +57,11 @@ export function RemoveQuiz() {
           {outcome.options[lang].map((opt, idx) => {
             const picked = chosen === idx
             const isRight = idx === outcome.correctIndex
-            let style = 'bg-slate-800/80 text-slate-200 border-slate-700'
+            let style = 'bg-paper text-ink border-ink/25'
             if (chosen !== null && isRight) {
-              style = 'bg-emerald-500/20 text-emerald-200 border-emerald-400/50'
+              style = 'bg-emerald-300 text-ink border-ink'
             } else if (picked && !isRight) {
-              style = 'bg-rose-500/20 text-rose-200 border-rose-400/50'
+              style = 'bg-rose-300 text-ink border-ink'
             }
             return (
               <button
@@ -70,7 +70,7 @@ export function RemoveQuiz() {
                   playClick()
                   setChosen(idx)
                 }}
-                className={`rounded-2xl border px-3.5 py-2.5 text-left text-xs font-medium transition ${style}`}
+                className={`rounded-2xl border-2 px-3.5 py-2.5 text-left text-xs font-semibold transition ${style}`}
               >
                 {opt}
               </button>
@@ -79,14 +79,14 @@ export function RemoveQuiz() {
         </div>
 
         {chosen !== null && (
-          <p className="mt-3 rounded-2xl bg-slate-900/90 p-3 text-xs leading-relaxed text-sky-200">
+          <p className="mt-3 rounded-2xl border-2 border-ink/15 bg-ink/5 p-3 text-xs leading-relaxed text-ink">
             {outcome.result[lang]}
           </p>
         )}
 
         <button
           onClick={applyRemoval}
-          className="mt-4 w-full rounded-2xl bg-amber-400 py-3 text-sm font-bold text-slate-950 transition active:scale-[0.98]"
+          className="mt-4 w-full rounded-2xl border-2 border-ink bg-amber-400 py-3 text-sm font-bold text-ink transition active:scale-[0.98]"
         >
           {t('seeResultBtn', lang)}
         </button>

@@ -19,11 +19,12 @@ export function PenShapes({ part, cutaway, compression = 0 }: Props) {
   const metalness = part.metalness ?? preset.metalness
   const clip = cutaway && part.cuttable ? [CUT_PLANE] : []
 
-  // Solid cut-face material for the cross-section wall along z = 0
+  // Solid cut-face material for the cross-section wall along z = 0. A darker shade of the
+  // part's own colour so the sliced face reads as solid material, not a coloured outline.
   const capColor = useMemo(() => {
-    if (part.shape === 'pen_barrel') return '#38bdf8'
-    if (part.shape === 'pen_grip') return '#64748b'
-    if (part.shape === 'pen_tip_cone') return '#e2e8f0'
+    if (part.shape === 'pen_barrel') return '#15317f'
+    if (part.shape === 'pen_grip') return '#101014'
+    if (part.shape === 'pen_tip_cone') return '#aeb6c2'
     return part.color
   }, [part.shape, part.color])
 

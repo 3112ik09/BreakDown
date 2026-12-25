@@ -3,7 +3,7 @@ import { MATERIALS } from '../data/materials'
 import { t } from '../data/strings'
 import { useActiveObject, useAppStore } from '../store/useAppStore'
 import { dispatchAction } from '../store/dispatchAction'
-import { playClick, speakLocal, stopSpeaking } from '../lib/audio'
+import { playClick, speak, stopSpeaking } from '../lib/audio'
 
 export function PartSheet() {
   const object = useActiveObject()
@@ -26,13 +26,16 @@ export function PartSheet() {
       return
     }
     setSpeaking(true)
-    speakLocal(`${part.name[lang]}. ${part.job[lang]} ${part.scienceFact[lang]}`, lang, () =>
-      useAppStore.getState().setSpeaking(false),
-    )
+    const done = () => useAppStore.getState().setSpeaking(false)
+    speak(`${part.name[lang]}. ${part.job[lang]} ${part.scienceFact[lang]}`, lang, {
+      onEnd: done,
+      // The full text is already on screen above, and this button stays as the retry.
+      onFail: done,
+    })
   }
 
   return (
-    <div className="glass-strong anim-fade pointer-events-auto mx-auto w-full max-w-md rounded-3xl p-4">
+    <div className="panel anim-fade pointer-events-auto mx-auto w-full max-w-md rounded-3xl p-4 text-ink">
       <div className="flex items-start gap-3">
         <span
           className="mt-1 h-3.5 w-3.5 shrink-0 rounded-full ring-2 ring-white/20"
@@ -40,7 +43,7 @@ export function PartSheet() {
         />
         <div className="min-w-0 flex-1">
           <div className="flex items-center gap-2">
-            <h3 className="truncate text-base font-bold text-white">{part.name[lang]}</h3>
+            <h3 className="truncate text-base font-extrabold text-ink">{part.name[lang]}</h3>
             <span
               className="shrink-0 rounded-full px-2 py-0.5 text-[10px] font-semibold text-slate-950"
               style={{ background: mat.badgeColor }}
@@ -48,9 +51,9 @@ export function PartSheet() {
               {mat.label[lang]}
             </span>
           </div>
-          <p className="mt-1.5 text-xs leading-relaxed text-slate-200">{part.job[lang]}</p>
-          <p className="mt-1.5 rounded-xl bg-sky-400/10 px-2.5 py-1.5 text-[11px] leading-relaxed text-sky-200">
-            <span className="font-bold text-sky-300">{t('scienceLabel', lang)}: </span>
+          <p className="mt-1.5 text-xs leading-relaxed text-ink/80">{part.job[lang]}</p>
+          <p className="mt-1.5 rounded-xl border-2 border-ink/15 bg-ink/5 px-2.5 py-1.5 text-[11px] leading-relaxed text-ink/80">
+            <span className="font-bold text-ink">{t('scienceLabel', lang)}: </span>
             {part.scienceFact[lang]}
           </p>
         </div>
@@ -62,7 +65,7 @@ export function PartSheet() {
             selectPart(null)
           }}
           aria-label="Close"
-          className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-slate-800 text-slate-300"
+          className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-ink/10 text-ink"
         >
           <X className="h-3.5 w-3.5" />
         </button>
@@ -72,7 +75,7 @@ export function PartSheet() {
         <button
           onClick={toggleRead}
           className={`flex items-center gap-1.5 rounded-xl px-3 py-2 text-xs font-bold transition ${
-            speaking ? 'bg-sky-400/25 text-sky-300' : 'bg-slate-800 text-slate-200'
+            speaking ? 'bg-ink text-paper' : 'bg-ink/10 text-ink'
           }`}
         >
           {speaking ? <Square className="h-3.5 w-3.5" /> : <Volume2 className="h-3.5 w-3.5" />}
@@ -85,7 +88,7 @@ export function PartSheet() {
               playClick()
               dispatchAction({ type: 'remove_part', id: part.id })
             }}
-            className="ml-auto flex items-center gap-1.5 rounded-xl bg-amber-400/20 px-3 py-2 text-xs font-bold text-amber-300 ring-1 ring-amber-400/35 transition active:scale-95"
+            className="ml-auto flex items-center gap-1.5 rounded-xl border-2 border-ink bg-amber-400 px-3 py-2 text-xs font-bold text-ink transition active:scale-95"
           >
             <Trash2 className="h-3.5 w-3.5" />
             <span>{t('removePartBtn', lang)}</span>

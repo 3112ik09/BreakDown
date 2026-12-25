@@ -8,32 +8,53 @@ Built for the **Sarvam Year-End Hackathon** (track: *Learn a New Skill*), design
 
 ---
 
-## What Works Today (Stage 1)
-- **RebuildIt-Style Clean UI:** Mobile-first (`390 × 844` portrait) & desktop-ready glassmorphism layout with zero overlapping panels, camera/snapshot scan entry, and EN / HI / Hinglish switching.
-- **3 Interactive 3D Objects:**
-  - **Click Ballpoint Pen** (built fresh): 8 procedural parts, solid half-section cutaway, exploded view, slow-mo working cycle, remove-spring experiment.
-  - **Torch** *(reused & adapted from RebuildIt)*: translucent/cutaway casing, glowing filament bulb, remove-switch circuit-break experiment.
-  - **Ceiling Fan** *(reused & adapted from RebuildIt)*: electrical safety banner (*"Open it here, not at home"*), cutaway rotor, remove-capacitor hum-without-starting fault simulation.
-- **Voice-Controls-3D Prototype (Phase A — Local / ₹0):**
-  - Unified 10-action dispatcher shared by touch buttons and voice (`show_part`, `explode`, `assemble`, `cut_in_half`, `close_cut`, `play_working`, `pause`, `remove_part`, `restore_part`, `change_language`).
-  - Compact floating mic button with browser SpeechRecognition + TTS + local EN/HI/Hinglish intent matcher while we tune the UX before flipping to Sarvam AI.
+## What works today
 
-## Planned Sarvam AI Integration (Stages 2–3)
-- **Live Voice & Dictation:** `sarvam-conv-ai-sdk/browser` (fallback: `saaras:v4` → `sarvam-105b` → `bulbul:v4-flash`)
-- **Voice → 3D Action Routing:** `sarvam-prism` (`POST /v2/systemone`)
-- **Object Recognition & Real-Time BOM:** `clef` (`POST /v2/systemone`) + Sarvam Chat Completion V2 multimodal vision (`gemma4` / `glm5.3-flash`)
-- **Extra Indian Languages:** `mayura:v1` / `sarvam-translate:v1`
+- **Three interactive 3D objects**, each with an exploded view, a solid half-section cutaway, a slow-motion working cycle, and a "remove a part and see what breaks" experiment:
+  - **Click Ballpoint Pen** — 8 procedural parts; remove the spring and the tip stops retracting.
+  - **Torch** — cutaway casing and glowing filament bulb; remove the switch and the circuit breaks.
+  - **Ceiling Fan** — cutaway rotor with an electrical-safety banner (*"Open it here, not at home"*); remove the capacitor and it hums without starting.
+- **One action contract for every input.** Touch buttons and voice both go through a single ten-action dispatcher (`show_part`, `explode`, `assemble`, `cut_in_half`, `close_cut`, `play_working`, `pause`, `remove_part`, `restore_part`, `change_language`). Part ids are validated against the active object before anything moves.
+- **Voice that operates the machine, powered by Sarvam.** Speak a command or a question and the pipeline below runs it.
+- **English / Hindi / Hinglish everywhere**, with technical terms (spring, capacitor, filament, nib) kept in English so students can look them up.
+- **Mobile-first, flat "repair manual" UI** — marigold background, near-black ink, the 3D object as the hero. (The pen viewer uses this look today; the scan/torch/fan screens are being migrated.)
 
-## Run Locally
+## How the voice pipeline works
+
+A dev-only API server holds the Sarvam key and makes every Sarvam call — the key never reaches the browser.
+
+| Step | Sarvam model |
+|---|---|
+| Speech → text (auto-detects the language) | `saaras:v4` |
+| Text → a single validated action + part id | `sarvam-105b` |
+| Translation when needed | `mayura:v1` |
+| Spoken reply (Ishita voice) | `bulbul:v4-flash` |
+
+The model may only return an action id and a part id from the fixed set, and the server verifies both before the scene changes.
+
+## Stack
+
+Vite 6 · React 19 · TypeScript · Three.js via React Three Fiber · `@react-three/drei` · Zustand · Tailwind v4 · oxlint · vitest. All runtime assets (environment, fonts, models) are local — no CDN needed for a demo.
+
+## Run locally
+
 ```bash
 npm install
+cp .env.example .env    # add your SARVAM_API_KEY (server-only — never commit .env)
 npm run dev
 ```
 
-Copy `.env.example` to `.env` when switching from local mode to Sarvam AI. Never commit `.env`.
+Set `AI_PROVIDER=mock` in `.env` to develop and run tests offline with canned replies, so repeated runs cost nothing.
 
-## Unfinished / Upcoming
-- Stage 2: Backend server + Sarvam Voice Agent + `sarvam-prism` 30-phrase test suite
-- Stage 3: Real-time camera scan → Vision BOM agent → Parametric 3D generator
-- Stage 4: Verified LED Torch & Ceiling Fan (with electrical safety banner)
-- Stage 5: Android performance polish, extra Indian languages, deployment & 60-second demo
+Verify a change with:
+
+```bash
+npx tsc -b && npx vite build && npx oxlint && npx vitest run
+```
+
+## Known limitations / upcoming
+
+- The API currently runs as a dev-only server plugin, so a production build has no `/api` yet — a standalone server is next.
+- The flat "repair manual" restyle is live on the pen viewer; the scan, torch and fan screens are still being migrated.
+- Full proof pass (end-to-end core-flow tests, production-build run, cross-browser check) is in progress.
+- Deployment, more Indian languages, and a 60-second demo to follow.

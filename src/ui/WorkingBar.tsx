@@ -17,10 +17,10 @@ export function WorkingBar() {
   const step = object.cycle[workStep] ?? object.cycle[0]
 
   return (
-    <div className="glass anim-sheet pointer-events-auto mx-auto mb-1 w-full max-w-md rounded-3xl p-4 safe-bottom">
+    <div className="panel anim-sheet pointer-events-auto mx-auto mb-1 w-full max-w-md rounded-3xl p-4 text-ink safe-bottom">
       <div className="flex items-center gap-2">
-        <span className="h-2 w-2 rounded-full bg-amber-400" />
-        <span className="text-[11px] font-bold uppercase tracking-wider text-amber-300">
+        <span className="h-2 w-2 rounded-full bg-ink" />
+        <span className="text-[11px] font-bold uppercase tracking-wider text-ink">
           Step {workStep + 1}/{object.cycle.length}
         </span>
 
@@ -29,7 +29,7 @@ export function WorkingBar() {
             playClick()
             cycleSpeed()
           }}
-          className="ml-auto rounded-full bg-slate-800 px-2.5 py-1 text-[11px] font-bold text-slate-200"
+          className="ml-auto rounded-full bg-ink/10 px-2.5 py-1 text-[11px] font-bold text-ink"
         >
           {speed === 1 ? '1×' : speed === 0.5 ? '½×' : '¼×'}
         </button>
@@ -40,7 +40,7 @@ export function WorkingBar() {
             setWorking(false)
           }}
           aria-label="Close working mode"
-          className="grid h-7 w-7 place-items-center rounded-full bg-slate-800 text-slate-300"
+          className="grid h-7 w-7 place-items-center rounded-full bg-ink/10 text-ink"
         >
           <X className="h-3.5 w-3.5" />
         </button>
@@ -60,14 +60,14 @@ export function WorkingBar() {
           >
             <span
               className={`block h-1 rounded-full transition ${
-                i === workStep ? 'bg-amber-400' : i < workStep ? 'bg-slate-400' : 'bg-slate-700'
+                i === workStep ? 'bg-ink' : i < workStep ? 'bg-ink/50' : 'bg-ink/15'
               }`}
             />
           </button>
         ))}
       </div>
 
-      <p className="mt-2 text-xs leading-relaxed text-slate-100">{step.text[lang]}</p>
+      <p className="mt-2 text-xs leading-relaxed text-ink">{step.text[lang]}</p>
 
       <div className="mt-3 flex items-center justify-between gap-2">
         <button
@@ -75,7 +75,7 @@ export function WorkingBar() {
             playClick()
             stepWork(-1)
           }}
-          className="grid h-9 w-11 place-items-center rounded-xl bg-slate-800 text-slate-200"
+          className="grid h-9 w-11 place-items-center rounded-xl bg-ink/10 text-ink"
         >
           <ChevronLeft className="h-4 w-4" />
         </button>
@@ -84,7 +84,7 @@ export function WorkingBar() {
             playClick()
             stepWork(1)
           }}
-          className="flex h-9 flex-1 items-center justify-center gap-1 rounded-xl bg-amber-400 text-xs font-bold text-slate-950"
+          className="flex h-9 flex-1 items-center justify-center gap-1 rounded-xl border-2 border-ink bg-amber-400 text-xs font-bold text-ink"
         >
           <span>Next Step</span>
           <ChevronRight className="h-4 w-4" />

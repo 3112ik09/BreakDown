@@ -166,6 +166,115 @@ export const STRINGS = {
     hi: 'AI द्वारा लिखी सामान्य जानकारी',
     hinglish: 'AI dwara likhi general info',
   },
+  thinking: {
+    en: 'Thinking…',
+    hi: 'सोच रहा हूँ…',
+    hinglish: 'Soch raha hoon…',
+  },
+  heardLabel: {
+    en: 'Heard',
+    hi: 'सुना',
+    hinglish: 'Suna',
+  },
+  recordingHint: {
+    en: 'Recording — tap again when you are done',
+    hi: 'रिकॉर्ड हो रहा है — बोलकर फिर से टैप करो',
+    hinglish: 'Record ho raha hai — bolkar phir se tap karo',
+  },
+  tryExamples: {
+    en: 'Try "cut in half", "explode", or the name of a part.',
+    hi: '"बीच से काटो", "खोलो", या किसी हिस्से का नाम बोलो।',
+    hinglish: '"Beech se kaato", "kholo", ya kisi part ka naam bolo.',
+  },
+  micBlocked: {
+    en: 'The microphone is blocked. Allow it in your browser, or type the command below.',
+    hi: 'माइक्रोफ़ोन ब्लॉक है। ब्राउज़र में अनुमति दो, या नीचे लिखो।',
+    hinglish: 'Microphone block hai. Browser mein allow karo, ya neeche likho.',
+  },
+  micUnavailable: {
+    en: 'No microphone here — type a command below.',
+    hi: 'यहाँ माइक्रोफ़ोन नहीं है — नीचे लिखो।',
+    hinglish: 'Yahan microphone nahi hai — neeche likho.',
+  },
+  voiceOffline: {
+    en: 'The voice server is not answering, so only the simple commands work right now.',
+    hi: 'वॉइस सर्वर जवाब नहीं दे रहा, अभी सिर्फ़ आसान कमांड चलेंगे।',
+    hinglish: 'Voice server jawab nahi de raha, abhi sirf simple commands chalenge.',
+  },
+  nothingHeard: {
+    en: 'Nothing came through. Hold the phone closer and say it again.',
+    hi: 'कुछ सुनाई नहीं दिया। फ़ोन पास लाकर फिर बोलो।',
+    hinglish: 'Kuch sunai nahi diya. Phone paas laakar phir bolo.',
+  },
+  errorTitle: {
+    en: 'Something broke on this screen',
+    hi: 'इस स्क्रीन पर कुछ गड़बड़ हो गई',
+    hinglish: 'Is screen par kuch gadbad ho gayi',
+  },
+  errorBody: {
+    en: 'That is on us, not you. Go back to the start and try again.',
+    hi: 'यह हमारी गलती है, तुम्हारी नहीं। शुरुआत पर जाकर फिर कोशिश करो।',
+    hinglish: 'Ye hamari galti hai, aapki nahi. Start par jaake phir try karo.',
+  },
+  errorBack: {
+    en: 'Back to start',
+    hi: 'शुरुआत पर जाओ',
+    hinglish: 'Start par jao',
+  },
+  error3dTitle: {
+    en: '3D could not start on this device',
+    hi: 'इस डिवाइस पर 3D शुरू नहीं हो सका',
+    hinglish: 'Is device par 3D start nahi ho saka',
+  },
+  error3dBody: {
+    en: 'Here are the parts and what each one does.',
+    hi: 'यहाँ सभी हिस्से हैं और हर एक क्या करता है।',
+    hinglish: 'Yahan saare parts hain aur har ek kya karta hai.',
+  },
+
+  // Spoken/caption feedback for each action. Kept here (not inline in dispatchAction) so
+  // the Localized type forces every language — adding a Lang is a compile error until these
+  // are translated. "{part}" is replaced with the part's name in the active language.
+  fbExploded: {
+    en: 'Exploded view opened. Tap any part to inspect it.',
+    hi: 'सभी हिस्से खोल दिए गए हैं। किसी भी हिस्से पर टैप करो।',
+    hinglish: 'Saare parts khol diye hain. Kisi bhi part par tap karo.',
+  },
+  fbAssembled: {
+    en: 'Reassembled into the whole object.',
+    hi: 'सभी हिस्से वापस जोड़ दिए गए हैं।',
+    hinglish: 'Saare parts wapas jod diye hain.',
+  },
+  fbCut: {
+    en: 'Cut in half so you can see the inside mechanism clearly.',
+    hi: 'बीच से आधा काट दिया — अब अंदर का मैकेनिज़्म साफ़ दिख रहा है।',
+    hinglish: 'Beech se aadha kaat diya — ab andar ka mechanism saaf dikh raha hai.',
+  },
+  fbClosedCut: {
+    en: 'Closed the cutaway view.',
+    hi: 'कट बंद कर दिया गया है।',
+    hinglish: 'Cutaway band kar diya hai.',
+  },
+  fbWorking: {
+    en: 'Playing slow-motion working mode.',
+    hi: 'धीमी गति में काम करते देखो।',
+    hinglish: 'Slow-motion mein kaam karte dekho.',
+  },
+  fbPaused: {
+    en: 'Paused.',
+    hi: 'रोक दिया।',
+    hinglish: 'Rok diya.',
+  },
+  fbRemoved: {
+    en: 'Removed {part}.',
+    hi: '{part} हटा दिया गया।',
+    hinglish: '{part} hata diya.',
+  },
+  fbRestored: {
+    en: 'Restored {part}.',
+    hi: '{part} वापस लगा दिया गया।',
+    hinglish: '{part} wapas laga diya.',
+  },
 } as const
 
 export type StringKey = keyof typeof STRINGS

@@ -4,6 +4,7 @@ import { dispatchAction } from '../store/dispatchAction'
 import { t } from '../data/strings'
 import { playClick } from '../lib/audio'
 import { SceneCanvas } from '../three/SceneCanvas'
+import { ErrorBoundary, Scene3DFallback } from './ErrorBoundary'
 import { LangSwitcher } from './LangSwitcher'
 import { PartSheet } from './PartSheet'
 import { WorkingBar } from './WorkingBar'
@@ -27,8 +28,11 @@ export default function ViewerScreen() {
   const setScreen = useAppStore((s) => s.setScreen)
 
   return (
-    <div className="fixed inset-0 overflow-hidden bg-navy">
-      <SceneCanvas />
+    <div className="fixed inset-0 overflow-hidden bg-marigold text-ink">
+      {/* If WebGL or the scene throws, fall back to the parts and their facts, not a blank page. */}
+      <ErrorBoundary fallback={() => <Scene3DFallback />}>
+        <SceneCanvas />
+      </ErrorBoundary>
 
       {/* Top Bar — RebuildIt style */}
       <div className="pointer-events-none absolute inset-x-0 top-0 z-20 safe-top">
@@ -39,13 +43,15 @@ export default function ViewerScreen() {
               setScreen('scan')
             }}
             aria-label="Back"
-            className="glass grid h-9 w-9 shrink-0 place-items-center rounded-full text-base active:scale-95 transition"
+            className="panel grid h-9 w-9 shrink-0 place-items-center rounded-full text-ink active:scale-95 transition"
           >
             <ChevronLeft className="h-4 w-4" />
           </button>
 
           <div className="min-w-0 flex-1 text-center">
-            <div className="truncate text-sm font-bold">{object.name[lang]}</div>
+            <div className="panel-flat inline-block truncate rounded-full px-4 py-1 text-sm font-extrabold text-ink">
+              {object.name[lang]}
+            </div>
           </div>
 
           <LangSwitcher />
@@ -54,7 +60,7 @@ export default function ViewerScreen() {
         {/* Electrical Safety Banner */}
         {object.isElectrical && (
           <div className="mx-auto mt-1 max-w-md px-4">
-            <div className="flex items-center justify-center gap-1.5 rounded-full bg-amber/20 px-3 py-1 text-[11px] font-semibold text-amber ring-1 ring-amber/40">
+            <div className="flex items-center justify-center gap-1.5 rounded-full border-2 border-ink bg-ink px-3 py-1 text-[11px] font-bold text-marigold">
               <ShieldAlert className="h-3.5 w-3.5 shrink-0" />
               <span className="truncate">{t('safetyElectrical', lang)}</span>
             </div>
@@ -74,7 +80,7 @@ export default function ViewerScreen() {
                     playClick()
                     dispatchAction({ type: 'restore_part', id })
                   }}
-                  className="flex items-center gap-1.5 rounded-full bg-amber/20 px-3 py-1 text-[11px] font-bold text-amber ring-1 ring-amber/40"
+                  className="panel-flat flex items-center gap-1.5 rounded-full px-3 py-1 text-[11px] font-bold text-ink"
                 >
                   <span>
                     {t('removedBanner', lang)} {p.name[lang]}
@@ -90,7 +96,7 @@ export default function ViewerScreen() {
         {/* Single compact hint chip under top bar */}
         {!selectedPartId && !working && removedPartIds.length === 0 && (
           <div className="mt-1.5 flex justify-center px-4">
-            <span className="glass anim-chip rounded-full px-3.5 py-1.5 text-[11px] text-white/70">
+            <span className="panel-flat anim-chip rounded-full px-3.5 py-1.5 text-[11px] font-semibold text-ink">
               {t('tapPartHint', lang)}
             </span>
           </div>
@@ -110,9 +116,9 @@ export default function ViewerScreen() {
               : 'pointer-events-auto max-h-40 translate-y-0 opacity-100 safe-bottom'
           }`}
         >
-          <div className="mx-auto flex w-full max-w-md flex-col gap-2">
+          <div className="relative mx-auto flex w-full max-w-md flex-col gap-2">
             <div className="flex items-center gap-2">
-              <div className="glass flex flex-1 gap-1 rounded-2xl p-1">
+              <div className="panel flex flex-1 gap-1 rounded-2xl p-1">
                 <ModeBtn
                   active={!working && viewMode === 'assembled'}
                   icon={<Box className="h-3.5 w-3.5" />}
@@ -166,8 +172,8 @@ function ModeBtn({
         playClick()
         onClick()
       }}
-      className={`flex flex-1 items-center justify-center gap-1 rounded-xl px-1.5 py-2.5 text-[11px] font-semibold transition active:scale-95 ${
-        active ? 'bg-white/90 text-navy shadow-lg' : 'text-white/60 active:bg-white/10'
+      className={`flex flex-1 items-center justify-center gap-1 rounded-xl px-1.5 py-2.5 text-[11px] font-bold transition active:scale-95 ${
+        active ? 'bg-ink text-paper' : 'text-ink/70 active:bg-ink/10'
       }`}
     >
       {icon}
