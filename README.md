@@ -9,16 +9,14 @@ Built for the **Sarvam Year-End Hackathon** (track: *Learn a New Skill*), design
 ---
 
 ## What Works Today (Stage 1)
-- **Scan & Home UI:** Camera / snapshot upload entry with confirmation and honest unsupported-object flow (currently using local mock matching; Stage 3 connects Sarvam Vision + real-time multi-agent 3D breakdown).
-- **Interactive 3D Click Ballpoint Pen:**
-  - Procedural 3D parts built in code with zero external CDN assets (100% local procedural studio lighting).
-  - **Whole / Exploded / Solid Half-Section Cutaway** views.
-  - **Tap any part** for material, job, and hand-written science facts in English, Hindi, and Hinglish.
-  - **Slow-motion Working Mode (`1×`, `½×`, `¼×`)** with force/rotation physics arrows.
-  - **Remove-a-Part Experiment:** Remove the return spring (or ratchet cam), predict what will happen, and watch the pen fail to retract in 3D.
+- **RebuildIt-Style Clean UI:** Mobile-first (`390 × 844` portrait) & desktop-ready glassmorphism layout with zero overlapping panels, camera/snapshot scan entry, and EN / HI / Hinglish switching.
+- **3 Interactive 3D Objects:**
+  - **Click Ballpoint Pen** (built fresh): 8 procedural parts, solid half-section cutaway, exploded view, slow-mo working cycle, remove-spring experiment.
+  - **Torch** *(reused & adapted from RebuildIt)*: translucent/cutaway casing, glowing filament bulb, remove-switch circuit-break experiment.
+  - **Ceiling Fan** *(reused & adapted from RebuildIt)*: electrical safety banner (*"Open it here, not at home"*), cutaway rotor, remove-capacitor hum-without-starting fault simulation.
 - **Voice-Controls-3D Prototype (Phase A — Local / ₹0):**
   - Unified 10-action dispatcher shared by touch buttons and voice (`show_part`, `explode`, `assemble`, `cut_in_half`, `close_cut`, `play_working`, `pause`, `remove_part`, `restore_part`, `change_language`).
-  - Browser SpeechRecognition + TTS + local EN/HI/Hinglish intent matcher while we tune the UX before flipping to Sarvam AI.
+  - Compact floating mic button with browser SpeechRecognition + TTS + local EN/HI/Hinglish intent matcher while we tune the UX before flipping to Sarvam AI.
 
 ## Planned Sarvam AI Integration (Stages 2–3)
 - **Live Voice & Dictation:** `sarvam-conv-ai-sdk/browser` (fallback: `saaras:v4` → `sarvam-105b` → `bulbul:v4-flash`)

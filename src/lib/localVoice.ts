@@ -73,6 +73,17 @@ function findPartInText(q: string, object: ObjectDef) {
     cam: ['cam', 'ratchet', 'lock', 'कैम', 'लॉक'],
     refill: ['refill', 'ink', 'ball', 'रिफिल', 'स्याही'],
     clip: ['clip', 'pocket', 'क्लिप'],
+    casing: ['casing', 'cover', 'shell', 'खोल'],
+    batteries: ['battery', 'batteries', 'cell', 'cells', 'सेल', 'बैटरी'],
+    switch: ['switch', 'स्विच'],
+    bulb: ['bulb', 'filament', 'light', 'बल्ब', 'रोशनी'],
+    reflector: ['reflector', 'mirror', 'परावर्तक', 'दर्पण'],
+    canopy: ['canopy', 'कैनोपी'],
+    downrod: ['downrod', 'rod', 'डाउनरोड', 'छड़'],
+    stator: ['stator', 'copper', 'coil', 'स्टेटर', 'कुंडली'],
+    rotor: ['rotor', 'रोटर'],
+    capacitor: ['capacitor', 'condenser', 'कैपेसिटर', 'कंडेंसर'],
+    blades: ['blade', 'blades', 'wing', 'पंखुड़ी', 'पंखुड़ियाँ'],
   }
 
   for (const part of object.parts) {

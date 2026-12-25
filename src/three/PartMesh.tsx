@@ -6,7 +6,7 @@ import { useAppStore } from '../store/useAppStore'
 import { Spring3 } from '../lib/spring'
 import { machine } from '../lib/machine'
 import { playClick } from '../lib/audio'
-import { PenShapes } from './shapes/PenShapes'
+import { PartShapes } from './shapes/PartShapes'
 
 interface Props {
   part: PartDef
@@ -15,6 +15,7 @@ interface Props {
 
 export function PartMesh({ part, index }: Props) {
   const groupRef = useRef<Group>(null!)
+  const objectId = useAppStore((s) => s.objectId)
   const viewMode = useAppStore((s) => s.viewMode)
   const selectedPartId = useAppStore((s) => s.selectedPartId)
   const working = useAppStore((s) => s.working)
@@ -27,7 +28,11 @@ export function PartMesh({ part, index }: Props) {
   const isRemoved = removedPartIds.includes(part.id)
   const springRemoved = removedPartIds.includes('spring')
   const camRemoved = removedPartIds.includes('cam')
+  const switchRemoved = removedPartIds.includes('switch')
+  const capacitorRemoved = removedPartIds.includes('capacitor')
+
   const [springCompression, setSpringCompression] = useState(0)
+  const spinRef = useRef(0)
 
   const springRef = useRef<Spring3 | null>(null)
   if (!springRef.current) {
@@ -50,6 +55,11 @@ export function PartMesh({ part, index }: Props) {
     return () => window.clearTimeout(id)
   }, [restTarget, viewMode, index])
 
+  // Is the object's electrical/mechanical output currently active?
+  const torchLit = objectId === 'torch' && working && !switchRemoved && !springRemoved
+  const fanSpinning = objectId === 'ceiling_fan' && working && !capacitorRemoved
+  const fanHumming = objectId === 'ceiling_fan' && working && capacitorRemoved
+
   useFrame((_, dt) => {
     const g = groupRef.current
     const sp = springRef.current
@@ -61,45 +71,43 @@ export function PartMesh({ part, index }: Props) {
     const [rx, ry, rz] = part.rotation ?? [0, 0, 0]
     g.rotation.set(rx, ry, rz)
 
-    // Working-mode & removed-part mechanical simulation for the click pen
-    let stroke = 0
-    if (working) {
-      // Smooth repeating click cycle driven by decoupled machine.t
-      const cycle = (machine.t * 0.45) % 1
-      if (springRemoved) {
-        // Without the return spring, the refill drops out and stays stuck!
-        stroke = 1
-      } else if (camRemoved) {
-        // Without the cam, it briefly dips on press then immediately pops back up
-        stroke = Math.max(0, Math.sin(cycle * Math.PI * 2)) * 0.65
-      } else {
-        // Normal clicker: press down -> lock extended -> press again -> retract
-        if (cycle < 0.25) stroke = cycle / 0.25
+    // --- Ballpoint Pen working & fault physics ---
+    if (objectId === 'ballpoint_pen') {
+      let stroke = 0
+      if (working) {
+        const cycle = (machine.t * 0.45) % 1
+        if (springRemoved) stroke = 1
+        else if (camRemoved) stroke = Math.max(0, Math.sin(cycle * Math.PI * 2)) * 0.65
+        else if (cycle < 0.25) stroke = cycle / 0.25
         else if (cycle < 0.65) stroke = 0.78
         else if (cycle < 0.8) stroke = 0.78 + ((cycle - 0.65) / 0.15) * 0.22
         else stroke = Math.max(0, 1 - (cycle - 0.8) / 0.2)
+      } else if (springRemoved) {
+        stroke = 0.85
       }
-    } else if (springRemoved) {
-      // Even when paused, removing the spring visibly leaves the tip hanging out
-      stroke = 0.85
-    }
 
-    if (part.id === 'clicker') {
-      g.position.y -= stroke * 0.22
-    } else if (part.id === 'cam') {
-      g.position.y -= stroke * 0.22
-      g.rotation.y += working ? machine.t * 0.8 : workStep * 0.55
-    } else if (part.id === 'refill') {
-      g.position.y -= stroke * 0.28
-    } else if (part.id === 'spring') {
-      g.position.y -= stroke * 0.1
-      // Keep React state updates lightweight
-      if (Math.abs(stroke - springCompression) > 0.04) {
-        setSpringCompression(stroke)
+      if (part.id === 'clicker') g.position.y -= stroke * 0.22
+      else if (part.id === 'cam') {
+        g.position.y -= stroke * 0.22
+        g.rotation.y += working ? machine.t * 0.8 : workStep * 0.55
+      } else if (part.id === 'refill') g.position.y -= stroke * 0.28
+      else if (part.id === 'spring') {
+        g.position.y -= stroke * 0.1
+        if (Math.abs(stroke - springCompression) > 0.04) setSpringCompression(stroke)
       }
     }
 
-    // Gentle hover bob for the currently selected part
+    // --- Ceiling Fan spinning & capacitor-removed humming jitter ---
+    if (part.spinAxis) {
+      if (fanSpinning) {
+        spinRef.current += dt * machine.speed * 7.5
+        g.rotation[part.spinAxis] += spinRef.current
+      } else if (fanHumming) {
+        // Without capacitor: hums/jitters back and forth without ever starting!
+        g.rotation[part.spinAxis] += Math.sin(machine.t * 36) * 0.055
+      }
+    }
+
     if (isSelected) {
       g.position.y += Math.sin(performance.now() / 340) * 0.025
     }
@@ -116,12 +124,17 @@ export function PartMesh({ part, index }: Props) {
 
   return (
     <group ref={groupRef} name={part.id} onClick={onClick}>
-      <PenShapes part={part} cutaway={viewMode === 'cutaway'} compression={springCompression} />
+      <PartShapes
+        part={part}
+        cutaway={viewMode === 'cutaway'}
+        live={torchLit || fanSpinning}
+        compression={springCompression}
+      />
       {isSelected && (
         <mesh raycast={() => null} scale={[1.15, 1.04, 1.15]}>
-          <cylinderGeometry args={[0.26, 0.26, 0.45, 20]} />
+          <sphereGeometry args={[0.32, 18, 14]} />
           <meshBasicMaterial
-            color="#38bdf8"
+            color="#00e5ff"
             transparent
             opacity={0.14}
             depthWrite={false}

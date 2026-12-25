@@ -14,17 +14,25 @@ export type ShapeId =
   | 'pen_refill'
   | 'pen_spring'
   | 'pen_clip'
+  | 'torch_casing'
+  | 'torch_spring'
+  | 'torch_batteries'
+  | 'torch_switch'
+  | 'torch_bulb'
+  | 'torch_reflector'
+  | 'fan_canopy'
+  | 'fan_downrod'
+  | 'fan_stator'
+  | 'fan_rotor'
+  | 'fan_capacitor'
+  | 'fan_blades'
 
 export interface RemoveOutcome {
-  /** Question asked before showing the broken result */
   question: Localized
-  /** 3 quick choices for tap-to-guess (students can also answer aloud) */
   options: Record<Lang, string[]>
   correctIndex: number
-  /** Explanation shown + spoken after guessing */
   result: Localized
-  /** Mechanical effect flag read by the 3D working simulation */
-  effect: 'no_retract' | 'no_click' | 'no_ink' | 'loose_refill' | 'cosmetic'
+  effect: 'no_retract' | 'no_click' | 'no_power' | 'no_start' | 'no_airflow'
 }
 
 export interface PartDef {
@@ -33,22 +41,16 @@ export interface PartDef {
   name: Localized
   material: MaterialKind
   color: string
-  /** Optional custom PBR overrides */
   roughness?: number
   metalness?: number
-  opacity?: number
-  /** Assembled world position relative to object center */
   position: Vec3
   rotation?: Vec3
-  /** Offset added in Exploded view */
   explodeOffset: Vec3
-  /** Whether this part is sliced open in half-section cutaway (outer shells = true, tiny inner parts = false) */
   cuttable?: boolean
-  /** What this part does (short, student-friendly) */
+  spinAxis?: 'x' | 'y' | 'z'
+  glows?: boolean
   job: Localized
-  /** One concrete science/physics fact */
   scienceFact: Localized
-  /** If defined, student can remove this part and test what breaks */
   onRemove?: RemoveOutcome
 }
 
@@ -61,8 +63,7 @@ export type PhysicsViz =
 export interface CycleStep {
   partId?: string
   viz?: PhysicsViz
-  /** Normalized progress 0..1 for the pen click cycle */
-  phase: number
+  phase?: number
   text: Localized
 }
 
@@ -78,11 +79,8 @@ export interface ObjectDef {
   name: Localized
   blurb: Localized
   icon: string
-  /** 'verified' = hand-crafted & fact-checked; 'ai-generated' = real-time multi-agent build */
   source: 'verified' | 'ai-generated'
-  /** If true, show "Open it here, not at home" safety banner */
   isElectrical: boolean
-  /** Whether this object is live in the current build stage */
   available: boolean
   concepts: Record<Lang, string[]>
   layout: {

@@ -1,46 +1,88 @@
 @import "tailwindcss";
 
-@layer base {
-  html,
-  body,
-  #root {
-    height: 100%;
-    margin: 0;
-    padding: 0;
-    background: #080d1a;
-    color: #f1f5f9;
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Devanagari", sans-serif;
-    -webkit-tap-highlight-color: transparent;
-    overscroll-behavior: none;
+@theme {
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Devanagari", sans-serif;
+  --color-copper: #c8743a;
+  --color-steel: #9aa4b2;
+  --color-sky: #7cc4ff;
+  --color-amber: #ffb547;
+  --color-mint: #5ee6b0;
+  --color-cyan: #00e5ff;
+  --color-navy: #0b1026;
+  --color-navy-2: #1b2350;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  background: #0b1026;
+  color: #eef2ff;
+  font-family: var(--font-sans);
+  overscroll-behavior: none;
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+}
+
+canvas {
+  touch-action: none;
+  display: block;
+}
+
+@utility glass {
+  background: color-mix(in srgb, #ffffff 9%, transparent);
+  backdrop-filter: blur(22px) saturate(160%);
+  -webkit-backdrop-filter: blur(22px) saturate(160%);
+  border: 1px solid color-mix(in srgb, #ffffff 16%, transparent);
+}
+
+@utility glass-strong {
+  background: rgba(11, 16, 38, 0.88);
+  backdrop-filter: blur(22px) saturate(160%);
+  -webkit-backdrop-filter: blur(22px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+@utility safe-bottom {
+  padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
+}
+
+@utility safe-top {
+  padding-top: max(0.5rem, env(safe-area-inset-top));
+}
+
+@keyframes sheet-up {
+  from {
+    transform: translateY(110%);
+  }
+  to {
+    transform: translateY(0);
   }
 }
-
-.glass {
-  background: rgba(15, 23, 42, 0.72);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
-  border: 1px solid rgba(148, 163, 184, 0.16);
-}
-
-.glass-strong {
-  background: rgba(10, 16, 32, 0.88);
-  backdrop-filter: blur(22px);
-  -webkit-backdrop-filter: blur(22px);
-  border: 1px solid rgba(148, 163, 184, 0.2);
-}
-
-.safe-top {
-  padding-top: max(env(safe-area-inset-top), 0.5rem);
-}
-
-.safe-bottom {
-  padding-bottom: max(env(safe-area-inset-bottom), 0.75rem);
-}
-
-@keyframes fadeIn {
+@keyframes fade-in {
   from {
     opacity: 0;
-    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes pop-in {
+  0% {
+    opacity: 0;
+    transform: scale(0.92) translateY(8px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+@keyframes chip-in {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
   }
   to {
     opacity: 1;
@@ -48,12 +90,24 @@
   }
 }
 
+.anim-sheet {
+  animation: sheet-up 0.36s cubic-bezier(0.18, 0.9, 0.22, 1.02) both;
+}
 .anim-fade {
-  animation: fadeIn 0.24s ease-out both;
+  animation: fade-in 0.25s ease both;
+}
+.anim-pop {
+  animation: pop-in 0.32s cubic-bezier(0.2, 0.9, 0.25, 1.05) both;
+}
+.anim-chip {
+  animation: chip-in 0.24s ease both;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .anim-fade {
-    animation: none;
+  .anim-sheet,
+  .anim-fade,
+  .anim-pop,
+  .anim-chip {
+    animation: none !important;
   }
 }

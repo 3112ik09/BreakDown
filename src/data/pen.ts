@@ -27,11 +27,11 @@ export const BALLPOINT_PEN: ObjectDef = {
     hinglish: ['Hooke’s Law (Spring)', 'Cam & Ratchet', 'Rolling Friction', 'Capillary Action'],
   },
   layout: {
-    offset: [0, 0.08, 0],
-    assembled: { dist: 5.4, y: 0.05, theta: 0.35, phi: 1.38 },
-    exploded: { dist: 6.8, y: 0.05, theta: 0.48, phi: 1.32 },
-    cutaway: { dist: 4.5, y: 0.02, theta: 0.08, phi: 1.48 },
-    working: { dist: 5.0, y: -0.08, theta: 0.18, phi: 1.44 },
+    offset: [0, 0.15, 0],
+    assembled: { dist: 7.4, y: 0.0, theta: 0.35, phi: 1.42 },
+    exploded: { dist: 8.8, y: 0.0, theta: 0.45, phi: 1.36 },
+    cutaway: { dist: 6.8, y: 0.0, theta: 0.08, phi: 1.48 },
+    working: { dist: 7.6, y: -0.35, theta: 0.18, phi: 1.44 },
   },
   cycle: [
     {

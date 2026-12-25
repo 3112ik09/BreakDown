@@ -50,8 +50,7 @@ export function ScanScreen() {
     <div
       className="fixed inset-0 overflow-y-auto"
       style={{
-        background:
-          'radial-gradient(circle at 50% 0%, rgba(56, 189, 248, 0.16) 0%, #080d1a 58%)',
+        background: 'radial-gradient(circle at 50% 0%, #1b2350 0%, #0b1026 60%)',
       }}
     >
       <div className="mx-auto flex min-h-full w-full max-w-md flex-col px-4 safe-top safe-bottom md:max-w-2xl">

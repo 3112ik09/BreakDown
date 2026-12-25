@@ -95,7 +95,7 @@ export function SceneCanvas() {
     <Canvas
       shadows
       dpr={[1, 2]}
-      camera={{ position: [1.8, 0.9, 5.1], fov: 44, near: 0.1, far: 50 }}
+      camera={{ position: [1.8, 1.0, 6.8], fov: 46, near: 0.1, far: 60 }}
       gl={{
         antialias: true,
         localClippingEnabled: true,
@@ -105,8 +105,8 @@ export function SceneCanvas() {
       onPointerMissed={() => selectPart(null)}
       style={{ touchAction: 'none' }}
     >
-      <color attach="background" args={['#080d1a']} />
-      <fog attach="fog" args={['#080d1a', 9, 20]} />
+      <color attach="background" args={['#0b1026']} />
+      <fog attach="fog" args={['#0b1026', 11, 24]} />
 
       <hemisphereLight args={['#a5c8ff', '#131d3b', 0.65]} />
       <directionalLight

@@ -17,7 +17,7 @@ export function WorkingBar() {
   const step = object.cycle[workStep] ?? object.cycle[0]
 
   return (
-    <div className="glass-strong anim-fade pointer-events-auto mx-auto w-full max-w-md rounded-3xl p-4">
+    <div className="glass anim-sheet pointer-events-auto mx-auto mb-1 w-full max-w-md rounded-3xl p-4 safe-bottom">
       <div className="flex items-center gap-2">
         <span className="h-2 w-2 rounded-full bg-amber-400" />
         <span className="text-[11px] font-bold uppercase tracking-wider text-amber-300">
