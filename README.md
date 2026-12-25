@@ -52,9 +52,19 @@ Verify a change with:
 npx tsc -b && npx vite build && npx oxlint && npx vitest run
 ```
 
+## Deploy
+
+One process serves the built client and the `/api` voice backend from the same origin, so the Sarvam key never reaches the browser.
+
+```bash
+npm run build     # bundles the client into dist/
+npm start         # serves dist/ + /api on $PORT (default 8080)
+```
+
+Set `SARVAM_API_KEY` (and optionally `SARVAM_SPEAKER`) in the host's environment — not in the image. A `Dockerfile` is included for any container host (Render, Railway, Fly.io, Cloud Run); the host's injected `PORT` is used automatically.
+
 ## Known limitations / upcoming
 
-- The API currently runs as a dev-only server plugin, so a production build has no `/api` yet — a standalone server is next.
 - The flat "repair manual" restyle is live on the pen viewer; the scan, torch and fan screens are still being migrated.
 - Full proof pass (end-to-end core-flow tests, production-build run, cross-browser check) is in progress.
 - Deployment, more Indian languages, and a 60-second demo to follow.
