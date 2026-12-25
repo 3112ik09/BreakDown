@@ -8,7 +8,13 @@ export const APP_CONFIG = {
     hi: 'स्कैन करो। 3D में खोलो। इससे बात करो।',
     hinglish: 'Scan karo. 3D mein kholo. Isse baat karo.',
   },
-  aiProvider: 'local' as 'local' | 'sarvam',
+  /**
+   * Which engine answers a command. Descriptive, not a switch: since Stage 2 the app
+   * asks our own /api, and it falls back to the local matcher by itself when that
+   * cannot be reached, so there is nothing here to flip. Kept because the README and
+   * the demo script both refer to it.
+   */
+  aiProvider: 'sarvam' as 'local' | 'sarvam',
   supportedLanguages: [
     { code: 'en' as Lang, label: 'EN', fullName: 'English' },
     { code: 'hi' as Lang, label: 'हिं', fullName: 'हिन्दी' },

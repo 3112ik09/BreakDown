@@ -1,5 +1,5 @@
 import { objectById } from '../data/objects'
-import { speakLocal } from '../lib/audio'
+import { speak } from '../lib/audio'
 import type { ActionResult, ModelAction } from '../types/actions'
 import { useAppStore } from './useAppStore'
 
@@ -20,7 +20,7 @@ export function dispatchAction(
     s.setCaption(text)
     if (shouldSpeak) {
       s.setSpeaking(true)
-      speakLocal(text, lang, () => useAppStore.getState().setSpeaking(false))
+      speak(text, lang, () => useAppStore.getState().setSpeaking(false))
     }
     return { ok: true, message: text }
   }

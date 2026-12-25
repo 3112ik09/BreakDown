@@ -1,4 +1,5 @@
 import type { Lang } from '../config/app'
+import { fetchSpeech } from './api'
 
 const LOCALE: Record<Lang, string> = {
   en: 'en-IN',
@@ -29,7 +30,63 @@ export function speakLocal(text: string, lang: Lang, onEnd?: () => void) {
   window.speechSynthesis.speak(u)
 }
 
+/**
+ * Say one caption aloud with Bulbul, falling back to the browser's own voice.
+ *
+ * Bulbul is worth the round trip: the browser's built-in Hindi voice is missing on most
+ * Android phones and robotic where it exists, and it cannot read Hinglish at all. But a
+ * caption that is on screen must never wait on the network, so a failure here is silent
+ * and the local voice takes over.
+ *
+ * Every call cancels the one before it, by token rather than by flag, so a slow reply
+ * that arrives after the learner has moved on is thrown away instead of spoken.
+ */
+let speechToken = 0
+let playing: HTMLAudioElement | null = null
+
+export function speak(text: string, lang: Lang, onEnd?: () => void) {
+  // stopSpeaking() bumps the same counter, so it must run before this call takes its
+  // token - otherwise the call invalidates itself and never speaks.
+  stopSpeaking()
+  const token = ++speechToken
+
+  const done = () => {
+    if (token === speechToken) onEnd?.()
+  }
+
+  void fetchSpeech(text, lang).then((blob) => {
+    if (token !== speechToken) return
+    if (!blob) {
+      speakLocal(text, lang, done)
+      return
+    }
+    const url = URL.createObjectURL(blob)
+    const audio = new Audio(url)
+    const finish = () => {
+      URL.revokeObjectURL(url)
+      if (playing === audio) playing = null
+      done()
+    }
+    audio.onended = finish
+    // A blocked autoplay lands here, so the local voice still gets its turn.
+    audio.onerror = () => {
+      URL.revokeObjectURL(url)
+      if (token === speechToken) speakLocal(text, lang, done)
+    }
+    playing = audio
+    audio.play().catch(() => {
+      URL.revokeObjectURL(url)
+      if (token === speechToken) speakLocal(text, lang, done)
+    })
+  })
+}
+
 export function stopSpeaking() {
+  speechToken++
+  if (playing) {
+    playing.pause()
+    playing = null
+  }
   if (speechOutputSupported()) {
     window.speechSynthesis.cancel()
   }

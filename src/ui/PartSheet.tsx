@@ -3,7 +3,7 @@ import { MATERIALS } from '../data/materials'
 import { t } from '../data/strings'
 import { useActiveObject, useAppStore } from '../store/useAppStore'
 import { dispatchAction } from '../store/dispatchAction'
-import { playClick, speakLocal, stopSpeaking } from '../lib/audio'
+import { playClick, speak, stopSpeaking } from '../lib/audio'
 
 export function PartSheet() {
   const object = useActiveObject()
@@ -26,7 +26,7 @@ export function PartSheet() {
       return
     }
     setSpeaking(true)
-    speakLocal(`${part.name[lang]}. ${part.job[lang]} ${part.scienceFact[lang]}`, lang, () =>
+    speak(`${part.name[lang]}. ${part.job[lang]} ${part.scienceFact[lang]}`, lang, () =>
       useAppStore.getState().setSpeaking(false),
     )
   }

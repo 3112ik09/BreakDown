@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { X, AlertTriangle } from 'lucide-react'
 import { useActiveObject, useAppStore } from '../store/useAppStore'
 import { t } from '../data/strings'
-import { playClick, speakLocal } from '../lib/audio'
+import { playClick, speak } from '../lib/audio'
 
 export function RemoveQuiz() {
   const object = useActiveObject()
@@ -25,7 +25,7 @@ export function RemoveQuiz() {
     setWorking(true)
     const msg = outcome.result[lang]
     setCaption(msg)
-    speakLocal(msg, lang)
+    speak(msg, lang)
     setChosen(null)
   }
 

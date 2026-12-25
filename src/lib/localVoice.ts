@@ -36,7 +36,7 @@ export function matchLocalIntent(transcript: string, object: ObjectDef): ModelAc
   if (/(explode|tear\s*apart|open\s*it\s*up|khol\s*do|kholo|alag\s*karo|खोल\s*दो|अलग\s*करो)/.test(q)) {
     return { type: 'explode' }
   }
-  if (/(assemble|put\s*back\s*together|jod\s*do|band\s*karo|जोड़\s*दो|पूरा\s*दिखाओ)/.test(q)) {
+  if (/(assemble|put\s*back\s*together|jod\s*do|जोड़\s*दो|पूरा\s*दिखाओ)/.test(q)) {
     return { type: 'assemble' }
   }
 
@@ -44,7 +44,12 @@ export function matchLocalIntent(transcript: string, object: ObjectDef): ModelAc
   if (/(play|see\s*it\s*work|how\s*does\s*it\s*work|chala\s*ke|chalte\s*dikhao|कैसे\s*काम|चलते\s*दिखाओ)/.test(q)) {
     return { type: 'play_working' }
   }
-  if (/(pause|stop|ruk|roko|रुको|बंद\s*करो)/.test(q)) {
+  // "band karo" and "बंद करो" are the same two words in two scripts, so they must mean
+  // the same thing. "band karo" used to sit in the assemble pattern above, which is
+  // checked first, so a learner typing in Latin letters got the object reassembled while
+  // the same words in Devanagari paused it. "band karo cut" is still caught by close_cut
+  // above, which runs before both.
+  if (/(pause|stop|ruk|roko|band\s*karo|रुको|बंद\s*करो)/.test(q)) {
     return { type: 'pause' }
   }
 

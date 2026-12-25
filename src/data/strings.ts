@@ -166,6 +166,46 @@ export const STRINGS = {
     hi: 'AI द्वारा लिखी सामान्य जानकारी',
     hinglish: 'AI dwara likhi general info',
   },
+  thinking: {
+    en: 'Thinking…',
+    hi: 'सोच रहा हूँ…',
+    hinglish: 'Soch raha hoon…',
+  },
+  heardLabel: {
+    en: 'Heard',
+    hi: 'सुना',
+    hinglish: 'Suna',
+  },
+  recordingHint: {
+    en: 'Recording — tap again when you are done',
+    hi: 'रिकॉर्ड हो रहा है — बोलकर फिर से टैप करो',
+    hinglish: 'Record ho raha hai — bolkar phir se tap karo',
+  },
+  tryExamples: {
+    en: 'Try "cut in half", "explode", or the name of a part.',
+    hi: '"बीच से काटो", "खोलो", या किसी हिस्से का नाम बोलो।',
+    hinglish: '"Beech se kaato", "kholo", ya kisi part ka naam bolo.',
+  },
+  micBlocked: {
+    en: 'The microphone is blocked. Allow it in your browser, or type the command below.',
+    hi: 'माइक्रोफ़ोन ब्लॉक है। ब्राउज़र में अनुमति दो, या नीचे लिखो।',
+    hinglish: 'Microphone block hai. Browser mein allow karo, ya neeche likho.',
+  },
+  micUnavailable: {
+    en: 'No microphone here — type a command below.',
+    hi: 'यहाँ माइक्रोफ़ोन नहीं है — नीचे लिखो।',
+    hinglish: 'Yahan microphone nahi hai — neeche likho.',
+  },
+  voiceOffline: {
+    en: 'The voice server is not answering, so only the simple commands work right now.',
+    hi: 'वॉइस सर्वर जवाब नहीं दे रहा, अभी सिर्फ़ आसान कमांड चलेंगे।',
+    hinglish: 'Voice server jawab nahi de raha, abhi sirf simple commands chalenge.',
+  },
+  nothingHeard: {
+    en: 'Nothing came through. Hold the phone closer and say it again.',
+    hi: 'कुछ सुनाई नहीं दिया। फ़ोन पास लाकर फिर बोलो।',
+    hinglish: 'Kuch sunai nahi diya. Phone paas laakar phir bolo.',
+  },
 } as const
 
 export type StringKey = keyof typeof STRINGS
