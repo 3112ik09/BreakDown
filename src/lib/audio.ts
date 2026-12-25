@@ -1,82 +1,64 @@
 import type { Lang } from '../config/app'
 import { fetchSpeech } from './api'
 
-const LOCALE: Record<Lang, string> = {
-  en: 'en-IN',
-  hi: 'hi-IN',
-  hinglish: 'en-IN',
-}
-
-export const speechOutputSupported = () =>
-  typeof window !== 'undefined' && 'speechSynthesis' in window
-
-export function speakLocal(text: string, lang: Lang, onEnd?: () => void) {
-  if (!speechOutputSupported()) {
-    onEnd?.()
-    return
-  }
-  window.speechSynthesis.cancel()
-  const u = new SpeechSynthesisUtterance(text)
-  u.lang = LOCALE[lang]
-  const voices = window.speechSynthesis.getVoices()
-  const base = lang === 'hi' ? 'hi' : 'en'
-  const picked =
-    voices.find((v) => v.lang.toLowerCase() === LOCALE[lang].toLowerCase()) ??
-    voices.find((v) => v.lang.toLowerCase().startsWith(base))
-  if (picked) u.voice = picked
-  u.rate = lang === 'hi' ? 0.94 : 1.0
-  u.onend = () => onEnd?.()
-  u.onerror = () => onEnd?.()
-  window.speechSynthesis.speak(u)
-}
-
 /**
- * Say one caption aloud with Bulbul, falling back to the browser's own voice.
+ * Speech output is Bulbul and only Bulbul.
  *
- * Bulbul is worth the round trip: the browser's built-in Hindi voice is missing on most
- * Android phones and robotic where it exists, and it cannot read Hinglish at all. But a
- * caption that is on screen must never wait on the network, so a failure here is silent
- * and the local voice takes over.
+ * The browser's own speechSynthesis used to be a silent fallback here, but it is the
+ * robotic voice this app is trying to get away from, it has no Hindi voice on most Android
+ * phones, and it cannot read Hinglish at all. So when Bulbul cannot be reached the app does
+ * NOT quietly substitute a worse voice: the caption is already on screen, and the caller is
+ * told (onFail) so it can offer a play button to try again.
  *
- * Every call cancels the one before it, by token rather than by flag, so a slow reply
- * that arrives after the learner has moved on is thrown away instead of spoken.
+ * Every call cancels the one before it, by token, so a slow reply that arrives after the
+ * learner has moved on is thrown away instead of spoken. Two voices never overlap.
  */
+export interface SpeakCallbacks {
+  /** Fired once speech finishes, or when it could not play. Use to clear a "speaking" flag. */
+  onEnd?: () => void
+  /** Fired when Bulbul was unavailable or playback was blocked: show text + a play button. */
+  onFail?: () => void
+}
+
 let speechToken = 0
 let playing: HTMLAudioElement | null = null
 
-export function speak(text: string, lang: Lang, onEnd?: () => void) {
-  // stopSpeaking() bumps the same counter, so it must run before this call takes its
-  // token - otherwise the call invalidates itself and never speaks.
+export function speak(text: string, lang: Lang, cb: SpeakCallbacks = {}) {
+  // stopSpeaking() bumps the same counter, so it must run before this call takes its token.
   stopSpeaking()
   const token = ++speechToken
 
-  const done = () => {
-    if (token === speechToken) onEnd?.()
+  const settle = (failed: boolean) => {
+    if (token !== speechToken) return
+    cb.onEnd?.()
+    if (failed) cb.onFail?.()
   }
 
   void fetchSpeech(text, lang).then((blob) => {
     if (token !== speechToken) return
     if (!blob) {
-      speakLocal(text, lang, done)
+      settle(true)
       return
     }
     const url = URL.createObjectURL(blob)
     const audio = new Audio(url)
-    const finish = () => {
+    const cleanup = () => {
       URL.revokeObjectURL(url)
       if (playing === audio) playing = null
-      done()
     }
-    audio.onended = finish
-    // A blocked autoplay lands here, so the local voice still gets its turn.
+    audio.onended = () => {
+      cleanup()
+      settle(false)
+    }
+    // A blocked autoplay or a decode error both land here: tell the caller it did not play.
     audio.onerror = () => {
-      URL.revokeObjectURL(url)
-      if (token === speechToken) speakLocal(text, lang, done)
+      cleanup()
+      settle(true)
     }
     playing = audio
     audio.play().catch(() => {
-      URL.revokeObjectURL(url)
-      if (token === speechToken) speakLocal(text, lang, done)
+      cleanup()
+      settle(true)
     })
   })
 }
@@ -86,9 +68,6 @@ export function stopSpeaking() {
   if (playing) {
     playing.pause()
     playing = null
-  }
-  if (speechOutputSupported()) {
-    window.speechSynthesis.cancel()
   }
 }
 

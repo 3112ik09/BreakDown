@@ -18,9 +18,14 @@ export function dispatchAction(
 
   const reply = (text: string): ActionResult => {
     s.setCaption(text)
+    s.setVoiceReplay(null)
     if (shouldSpeak) {
       s.setSpeaking(true)
-      speak(text, lang, () => useAppStore.getState().setSpeaking(false))
+      speak(text, lang, {
+        onEnd: () => useAppStore.getState().setSpeaking(false),
+        // Bulbul unavailable: the caption is already shown; offer a play button to retry.
+        onFail: () => useAppStore.getState().setVoiceReplay({ text, lang }),
+      })
     }
     return { ok: true, message: text }
   }

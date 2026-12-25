@@ -30,11 +30,13 @@ interface AppState {
   speed: Speed
   workStep: number
 
-  /** Live voice & caption state (shared by local browser voice and future Sarvam Voice Agent) */
+  /** Live voice & caption state. */
   listening: boolean
   speaking: boolean
   caption: string | null
   lastTranscript: string | null
+  /** Set when Bulbul could not be played: the caption stays, and a play button can retry it. */
+  voiceReplay: { text: string; lang: Lang } | null
 
   /** Camera / upload scan modal state */
   scanPreview: ScanPreview | null
@@ -60,6 +62,7 @@ interface AppState {
   setSpeaking: (v: boolean) => void
   setCaption: (text: string | null) => void
   setLastTranscript: (text: string | null) => void
+  setVoiceReplay: (v: { text: string; lang: Lang } | null) => void
   interruptVoice: () => void
 
   setScanPreview: (preview: ScanPreview | null) => void
@@ -83,12 +86,13 @@ export const useAppStore = create<AppState>((set, get) => ({
   speaking: false,
   caption: null,
   lastTranscript: null,
+  voiceReplay: null,
 
   scanPreview: null,
 
   setScreen: (screen) => {
     stopSpeaking()
-    set({ screen, speaking: false, listening: false })
+    set({ screen, speaking: false, listening: false, voiceReplay: null })
   },
 
   openObject: (objectId) => {
@@ -108,12 +112,13 @@ export const useAppStore = create<AppState>((set, get) => ({
       lastTranscript: null,
       scanPreview: null,
       speaking: false,
+      voiceReplay: null,
     })
   },
 
   setLang: (lang) => {
     stopSpeaking()
-    set({ lang, speaking: false })
+    set({ lang, speaking: false, voiceReplay: null })
   },
 
   setViewMode: (viewMode) =>
@@ -178,10 +183,11 @@ export const useAppStore = create<AppState>((set, get) => ({
   setSpeaking: (speaking) => set({ speaking }),
   setCaption: (caption) => set({ caption }),
   setLastTranscript: (lastTranscript) => set({ lastTranscript }),
+  setVoiceReplay: (voiceReplay) => set({ voiceReplay }),
 
   interruptVoice: () => {
     stopSpeaking()
-    set({ speaking: false })
+    set({ speaking: false, voiceReplay: null })
   },
 
   setScanPreview: (scanPreview) => set({ scanPreview }),

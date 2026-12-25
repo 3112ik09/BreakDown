@@ -26,9 +26,12 @@ export function PartSheet() {
       return
     }
     setSpeaking(true)
-    speak(`${part.name[lang]}. ${part.job[lang]} ${part.scienceFact[lang]}`, lang, () =>
-      useAppStore.getState().setSpeaking(false),
-    )
+    const done = () => useAppStore.getState().setSpeaking(false)
+    speak(`${part.name[lang]}. ${part.job[lang]} ${part.scienceFact[lang]}`, lang, {
+      onEnd: done,
+      // The full text is already on screen above, and this button stays as the retry.
+      onFail: done,
+    })
   }
 
   return (

@@ -1,9 +1,9 @@
 import { useEffect, useRef, useState } from 'react'
-import { Loader2, Mic, MicOff, Send, X } from 'lucide-react'
+import { Loader2, Mic, MicOff, Send, Volume2, X } from 'lucide-react'
 import { useActiveObject, useAppStore } from '../store/useAppStore'
 import { dispatchAction } from '../store/dispatchAction'
 import { matchLocalIntent } from '../lib/localVoice'
-import { playClick } from '../lib/audio'
+import { playClick, speak } from '../lib/audio'
 import { ServerDown, askWithAudio, askWithText } from '../lib/api'
 import { MAX_RECORDING_MS, type Recording, recordingSupported, startRecording } from '../lib/recorder'
 import { t } from '../data/strings'
@@ -40,6 +40,25 @@ export function VoiceDock() {
   const setCaption = useAppStore((s) => s.setCaption)
   const setLastTranscript = useAppStore((s) => s.setLastTranscript)
   const interruptVoice = useAppStore((s) => s.interruptVoice)
+  const voiceReplay = useAppStore((s) => s.voiceReplay)
+  const setVoiceReplay = useAppStore((s) => s.setVoiceReplay)
+  const setSpeaking = useAppStore((s) => s.setSpeaking)
+
+  // Bulbul could not be played: the caption is on screen, this plays it on demand. No
+  // browser-voice fallback — a failure here just shows the button again.
+  const replayVoice = () => {
+    if (!voiceReplay) return
+    const { text, lang: l } = voiceReplay
+    setSpeaking(true)
+    speak(text, l, {
+      onEnd: () => setSpeaking(false),
+      onFail: () => {
+        setSpeaking(false)
+        setVoiceReplay({ text, lang: l })
+      },
+    })
+    setVoiceReplay(null)
+  }
 
   const [open, setOpen] = useState(false)
   const [draft, setDraft] = useState('')
@@ -237,12 +256,21 @@ export function VoiceDock() {
           className="mb-1.5 flex items-start gap-2 px-1.5 text-[11px] leading-snug text-white/80"
         >
           <span className="flex-1">{caption}</span>
+          {voiceReplay && (
+            <button
+              onClick={replayVoice}
+              className="shrink-0 text-sky hover:text-white"
+              aria-label="Play answer"
+            >
+              <Volume2 className="h-3.5 w-3.5" />
+            </button>
+          )}
           <button
             onClick={() => {
               setCaption(null)
               setOpen(false)
             }}
-            className="text-white/40 hover:text-white"
+            className="shrink-0 text-white/40 hover:text-white"
             aria-label="Close voice bar"
           >
             <X className="h-3.5 w-3.5" />

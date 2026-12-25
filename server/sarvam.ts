@@ -224,11 +224,12 @@ export async function speakStream(text: string, language: 'en-IN' | 'hi-IN') {
 }
 
 /**
- * The one Bulbul v4 Flash persona the whole app speaks with. Set after auditioning the
- * candidates on the dev-only voice picker (/?voices). The default is an *ads* persona and
- * is wrong for a teaching app, so it is set here explicitly - never left to the default.
+ * The one Bulbul v4 Flash persona the whole app speaks with: `ishita_hi_edtech`, an EdTech
+ * tutor voice, chosen by ear on the dev-only voice picker (/?voices). Set here explicitly -
+ * Bulbul's own default is `shubh_enhi_ads`, an ads persona, which is wrong for teaching.
+ * Override with SARVAM_SPEAKER if ever needed.
  */
-export const APP_SPEAKER = process.env.SARVAM_SPEAKER || 'aparna_en_edtech'
+export const APP_SPEAKER = process.env.SARVAM_SPEAKER || 'ishita_hi_edtech'
 
 /**
  * A dev-only audition of one persona reading one line. Always hits real Bulbul (even in
