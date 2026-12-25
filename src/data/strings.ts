@@ -1,0 +1,175 @@
+import type { Lang } from '../config/app'
+
+export const STRINGS = {
+  scanHeroTitle: {
+    en: 'Scan an everyday object',
+    hi: 'रोज़मर्रा की चीज़ स्कैन करो',
+    hinglish: 'Koi bhi everyday object scan karo',
+  },
+  scanHeroSub: {
+    en: 'Take a photo or upload a snapshot to open it in 3D and talk to it.',
+    hi: 'फ़ोटो खींचो या अपलोड करो — इसे 3D में खोलो और बात करो।',
+    hinglish: 'Photo lo ya upload karo — 3D mein kholo aur voice se baat karo.',
+  },
+  scanCameraBtn: {
+    en: 'Take Photo',
+    hi: 'फ़ोटो खींचो',
+    hinglish: 'Photo Lo',
+  },
+  scanUploadBtn: {
+    en: 'Upload Snapshot',
+    hi: 'फ़ोटो अपलोड करो',
+    hinglish: 'Snapshot Upload',
+  },
+  verifiedObjects: {
+    en: 'Verified 3D Objects',
+    hi: 'सत्यापित 3D वस्तुएँ',
+    hinglish: 'Verified 3D Objects',
+  },
+  liveBadge: {
+    en: 'Live',
+    hi: 'तैयार',
+    hinglish: 'Live',
+  },
+  comingStage4: {
+    en: 'Stage 4',
+    hi: 'स्टेज 4',
+    hinglish: 'Stage 4',
+  },
+  verifiedTag: {
+    en: 'Verified Model',
+    hi: 'सत्यापित मॉडल',
+    hinglish: 'Verified Model',
+  },
+  aiGeneratedTag: {
+    en: 'AI-Generated Preview',
+    hi: 'AI द्वारा निर्मित',
+    hinglish: 'AI-Generated Preview',
+  },
+  modeAssembled: {
+    en: 'Whole',
+    hi: 'पूरा',
+    hinglish: 'Whole',
+  },
+  modeExplode: {
+    en: 'Explode',
+    hi: 'खोलो',
+    hinglish: 'Explode',
+  },
+  modeCutaway: {
+    en: 'Cut Half',
+    hi: 'आधा काटो',
+    hinglish: 'Cut Half',
+  },
+  modeWork: {
+    en: 'See Work',
+    hi: 'चलते देखो',
+    hinglish: 'See Work',
+  },
+  tapPartHint: {
+    en: 'Tap any part, or use voice below',
+    hi: 'किसी हिस्से पर टैप करो, या नीचे बोलो',
+    hinglish: 'Kisi part pe tap karo, ya neeche bolo',
+  },
+  safetyElectrical: {
+    en: 'Open it here, not at home — mains electricity is dangerous.',
+    hi: 'यहाँ खोलो, घर पर नहीं — बिजली के उपकरण खोलना ख़तरनाक है।',
+    hinglish: 'Yahan kholo, ghar pe nahi — bijli ke device kholna dangerous hai.',
+  },
+  materialLabel: {
+    en: 'Material',
+    hi: 'सामग्री',
+    hinglish: 'Material',
+  },
+  jobLabel: {
+    en: 'What it does',
+    hi: 'इसका काम',
+    hinglish: 'Iska kaam',
+  },
+  scienceLabel: {
+    en: 'Science behind it',
+    hi: 'पीछे का विज्ञान',
+    hinglish: 'Science fact',
+  },
+  removePartBtn: {
+    en: 'Remove this part',
+    hi: 'यह हिस्सा हटाओ',
+    hinglish: 'Ye part hatao',
+  },
+  restorePartBtn: {
+    en: 'Put it back',
+    hi: 'वापस लगाओ',
+    hinglish: 'Wapas lagao',
+  },
+  readAloud: {
+    en: 'Listen',
+    hi: 'सुनो',
+    hinglish: 'Suno',
+  },
+  stopReading: {
+    en: 'Stop',
+    hi: 'रोको',
+    hinglish: 'Roko',
+  },
+  whatWillHappen: {
+    en: 'What will happen without this?',
+    hi: 'इसके बिना क्या होगा?',
+    hinglish: 'Iske bina kya hoga?',
+  },
+  guessPrompt: {
+    en: 'Pick an answer or say it aloud, then see the 3D result.',
+    hi: 'जवाब चुनो या बोलो, फिर 3D में असर देखो।',
+    hinglish: 'Answer chuno ya bolo, phir 3D mein result dekho.',
+  },
+  seeResultBtn: {
+    en: 'See it in 3D',
+    hi: '3D में देखो',
+    hinglish: '3D mein dekho',
+  },
+  removedBanner: {
+    en: 'Removed:',
+    hi: 'हटाया गया:',
+    hinglish: 'Hata diya:',
+  },
+  voicePlaceholder: {
+    en: 'Tap mic or type: "isko beech se kaato"',
+    hi: 'माइक दबाओ या लिखो: "इसको बीच से काटो"',
+    hinglish: 'Mic dabao ya likho: "isko beech se kaato"',
+  },
+  listening: {
+    en: 'Listening… speak now',
+    hi: 'सुन रहा हूँ… अब बोलो',
+    hinglish: 'Sun raha hoon… ab bolo',
+  },
+  confirmScanTitle: {
+    en: 'Does this look right?',
+    hi: 'क्या यह सही है?',
+    hinglish: 'Kya ye sahi hai?',
+  },
+  openIn3D: {
+    en: 'Yes, Open in 3D',
+    hi: 'हाँ, 3D में खोलो',
+    hinglish: 'Haan, 3D mein kholo',
+  },
+  pickAnother: {
+    en: 'Pick from list instead',
+    hi: 'सूची से चुनें',
+    hinglish: 'List se chuno',
+  },
+  unsupportedTitle: {
+    en: "I can't open this one yet",
+    hi: 'मैं अभी इसे नहीं खोल सकता',
+    hinglish: 'Main abhi isse open nahi kar sakta',
+  },
+  aiGeneralNotice: {
+    en: 'General info written by AI',
+    hi: 'AI द्वारा लिखी सामान्य जानकारी',
+    hinglish: 'AI dwara likhi general info',
+  },
+} as const
+
+export type StringKey = keyof typeof STRINGS
+
+export function t(key: StringKey, lang: Lang): string {
+  return STRINGS[key][lang]
+}

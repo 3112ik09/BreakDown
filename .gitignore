@@ -1,0 +1,29 @@
+# Dependencies
+node_modules/
+
+# Build outputs
+dist/
+dist-ssr/
+
+# Environment secrets & sensitive files (NEVER commit!)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*secret*
+*credentials*
+
+# Ignore ALL Markdown files except root README.md
+*.md
+!/README.md
+
+# Local agent config
+.agents/
+
+# OS & editor files
+.DS_Store
+*.log
+.vscode/*
+!.vscode/extensions.json
