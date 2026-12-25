@@ -206,6 +206,31 @@ export const STRINGS = {
     hi: 'कुछ सुनाई नहीं दिया। फ़ोन पास लाकर फिर बोलो।',
     hinglish: 'Kuch sunai nahi diya. Phone paas laakar phir bolo.',
   },
+  errorTitle: {
+    en: 'Something broke on this screen',
+    hi: 'इस स्क्रीन पर कुछ गड़बड़ हो गई',
+    hinglish: 'Is screen par kuch gadbad ho gayi',
+  },
+  errorBody: {
+    en: 'That is on us, not you. Go back to the start and try again.',
+    hi: 'यह हमारी गलती है, तुम्हारी नहीं। शुरुआत पर जाकर फिर कोशिश करो।',
+    hinglish: 'Ye hamari galti hai, aapki nahi. Start par jaake phir try karo.',
+  },
+  errorBack: {
+    en: 'Back to start',
+    hi: 'शुरुआत पर जाओ',
+    hinglish: 'Start par jao',
+  },
+  error3dTitle: {
+    en: '3D could not start on this device',
+    hi: 'इस डिवाइस पर 3D शुरू नहीं हो सका',
+    hinglish: 'Is device par 3D start nahi ho saka',
+  },
+  error3dBody: {
+    en: 'Here are the parts and what each one does.',
+    hi: 'यहाँ सभी हिस्से हैं और हर एक क्या करता है।',
+    hinglish: 'Yahan saare parts hain aur har ek kya karta hai.',
+  },
 } as const
 
 export type StringKey = keyof typeof STRINGS

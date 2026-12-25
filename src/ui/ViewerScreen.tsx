@@ -4,6 +4,7 @@ import { dispatchAction } from '../store/dispatchAction'
 import { t } from '../data/strings'
 import { playClick } from '../lib/audio'
 import { SceneCanvas } from '../three/SceneCanvas'
+import { ErrorBoundary, Scene3DFallback } from './ErrorBoundary'
 import { LangSwitcher } from './LangSwitcher'
 import { PartSheet } from './PartSheet'
 import { WorkingBar } from './WorkingBar'
@@ -28,7 +29,10 @@ export default function ViewerScreen() {
 
   return (
     <div className="fixed inset-0 overflow-hidden bg-navy">
-      <SceneCanvas />
+      {/* If WebGL or the scene throws, fall back to the parts and their facts, not a blank page. */}
+      <ErrorBoundary fallback={() => <Scene3DFallback />}>
+        <SceneCanvas />
+      </ErrorBoundary>
 
       {/* Top Bar — RebuildIt style */}
       <div className="pointer-events-none absolute inset-x-0 top-0 z-20 safe-top">
